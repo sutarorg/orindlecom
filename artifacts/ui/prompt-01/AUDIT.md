@@ -84,6 +84,40 @@ Structural assertions were measured in-browser (not eyeballed):
   “coming soon” / “pending review” (the only `placeholder` occurrences in HTML
   are native input attributes).
 
+## Design refinement pass (visual feedback round)
+
+Requested changes and how they were implemented:
+
+- **Hero** — centred layout, “Launch your product. / Get discovered.” headline,
+  and an AI-tools strip (ChatGPT, Claude, Gemini, Grok, Perplexity, Copilot,
+  Llama, Mistral) using original Lucide icon chips. Caption is “The AI tools
+  builders reach for” — deliberately no ranking/traffic claim (UI blueprint
+  §6.1 forbids unverifiable ranking assertions). Copy is unit-tested to contain
+  no “rank”/“traffic” wording.
+- **Spotlight** — the three homepage positions keep the approved pale-cream
+  surface and each gains a distinct light editorial tint (butter / peach /
+  sage), an icon chip, an inline “Sponsored” pill and a solid Visit button.
+  Rotation, pause/next, fixed height and homepage-only placement are unchanged.
+- **Categories** — each of the 11 categories has a Lucide icon in a light tinted
+  tile; the count badge moved into the tile header.
+- **Guides** — new 16:9 thumbnail slot with original SVG editorial covers in the
+  warm palette (`public/editorial/`), used by both `/guides` and the homepage
+  guides module; a decorative fallback tile renders when no cover exists.
+  (An earlier attempt at AI-generated raster covers was discarded: the output
+  came back ~89% near-black, which does not match the palette.)
+- **Newsletter** — two-panel band: tinted pitch panel with icon + benefit list,
+  form panel with consent copy. Success state is a tinted confirmation row.
+- **Top 3** — rank rows now use restrained pale-yellow highlight cards
+  (UI blueprint §6.1), replacing plain white rows.
+- New `--highlight-*` tokens are light warm derivatives of the approved palette,
+  documented in `globals.css`; no blue/purple accent was introduced.
+
+Verification after the redesign: 40 populated captures + 12 empty-state
+captures report 0 overflow / 0 console errors / 0 page errors; 5/5 interaction
+flows pass; `design-probe.mjs` confirms centred hero, 8 AI chips, 9 tinted
+category tiles, 3 tinted Spotlight positions, 3 guide covers, 2 newsletter
+panels and 3 highlighted Top-3 rows at 1440px and 390px.
+
 ## Residual items (not Prompt-1 defects)
 
 - `/advertise`, `/advertise/sidebar`, `/advertise/spotlight`, `/book/*`,

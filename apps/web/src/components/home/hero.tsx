@@ -1,34 +1,47 @@
 import Link from "next/link";
-import { ArrowRight, Search } from "lucide-react";
+import { ArrowRight, Search, Sparkles } from "lucide-react";
 
 import { siteConfig } from "@/config/site";
+import { AiPlatformStrip } from "@/components/home/ai-platforms";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
 /**
- * Homepage hero — value proposition, supporting line, product website URL
- * input and primary submit CTA. The URL form hands off to the multi-stage
- * submit flow with a shareable `?url=` parameter.
+ * Homepage hero — centered value proposition, product website URL input and
+ * primary CTA, plus an AI-tool strip. Copy deliberately avoids unverifiable
+ * ranking/traffic claims (UI blueprint §6.1): it states what ORINDLE is, not
+ * where it ranks.
  */
 export function Hero() {
   return (
-    <section className="border-b border-border bg-gradient-to-b from-[#FEFBE9]/60 to-background">
-      <div className="mx-auto w-full max-w-[1120px] px-4 py-12 md:px-6 md:py-16">
-        <p className="text-sm font-medium uppercase tracking-widest text-muted-foreground">
+    <section className="relative overflow-hidden border-b border-border">
+      {/* Soft warm highlight washes — decorative, no layout impact. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(42rem_22rem_at_20%_-10%,#FEFBE9_0%,transparent_60%),radial-gradient(38rem_20rem_at_85%_0%,#F2EDE9_0%,transparent_55%)]"
+      />
+
+      <div className="relative mx-auto w-full max-w-[1120px] px-4 py-12 text-center md:px-6 md:py-16">
+        <p className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-foreground">
+          <Sparkles className="size-3.5" aria-hidden="true" />
           {siteConfig.tagline}
         </p>
-        <h1 className="mt-3 max-w-2xl text-3xl font-bold leading-tight tracking-tight text-foreground md:text-5xl md:leading-[1.1]">
-          Discover the SaaS and AI products people actually use.
+
+        <h1 className="mx-auto mt-4 max-w-3xl text-3xl font-bold leading-tight tracking-tight text-foreground md:text-5xl md:leading-[1.08]">
+          Launch your product.
+          <span className="block text-muted-foreground">Get discovered.</span>
         </h1>
-        <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">
-          Founders publish free and instantly after automated validation.
-          Visitors upvote, bookmark and discuss the tools worth their attention.
+
+        <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">
+          ORINDLE is the discovery marketplace for SaaS and AI products.
+          Founders publish free and instantly after automated validation —
+          visitors upvote, bookmark and discuss what is actually useful.
         </p>
 
         <form
           action="/submit"
           method="get"
-          className="mt-7 flex w-full max-w-xl flex-col gap-2 sm:flex-row"
+          className="mx-auto mt-7 flex w-full max-w-xl flex-col gap-2 sm:flex-row"
         >
           <label htmlFor="hero-url" className="sr-only">
             Your product website URL
@@ -55,7 +68,7 @@ export function Hero() {
           </Button>
         </form>
 
-        <div className="mt-4 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
           <span>Publishing is free — no approval queue.</span>
           <Link
             href="/launches"
@@ -65,6 +78,8 @@ export function Hero() {
             <ArrowRight className="size-3.5" aria-hidden="true" />
           </Link>
         </div>
+
+        <AiPlatformStrip className="mx-auto mt-10 max-w-2xl" />
       </div>
     </section>
   );

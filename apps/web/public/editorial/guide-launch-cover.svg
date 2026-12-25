@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Abstract editorial cover: ascending steps with a small rocket">
+  <rect width="1280" height="720" fill="#FCFAF8"/>
+  <circle cx="1080" cy="140" r="220" fill="#FEFBE9"/>
+  <circle cx="180" cy="620" r="180" fill="#F2EDE9"/>
+
+  <!-- ascending steps -->
+  <rect x="300" y="470" width="220" height="110" rx="18" fill="#FEFBE9" stroke="#D7D6D4" stroke-width="3"/>
+  <rect x="560" y="380" width="220" height="200" rx="18" fill="#FEFBE9" stroke="#D7D6D4" stroke-width="3"/>
+  <rect x="820" y="290" width="220" height="290" rx="18" fill="#FCFAF8" stroke="#D7D6D4" stroke-width="3"/>
+
+  <!-- dotted ascent -->
+  <path d="M410 430 C 520 340, 640 320, 730 250 S 900 190, 970 150" fill="none" stroke="#0C0C0C" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 18"/>
+
+  <!-- rocket -->
+  <g transform="translate(905 96) rotate(18)" stroke="#0C0C0C" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="#FFFFFF">
+    <path d="M40 0 C 58 22, 58 52, 40 72 C 22 52, 22 22, 40 0 Z" fill="#FEFBE9"/>
+    <path d="M22 46 L4 66 L24 62" fill="#FFFFFF"/>
+    <path d="M58 46 L76 66 L56 62" fill="#FFFFFF"/>
+    <circle cx="40" cy="34" r="7" fill="#FCFAF8"/>
+    <path d="M32 78 C 34 92, 38 98, 40 104 C 42 98, 46 92, 48 78" fill="none" stroke-width="4"/>
+  </g>
+
+  <!-- exhaust dots -->
+  <circle cx="884" cy="248" r="7" fill="#D7D6D4"/>
+  <circle cx="862" cy="288" r="5" fill="#D7D6D4"/>
+  <circle cx="844" cy="322" r="3" fill="#D7D6D4"/>
+</svg>

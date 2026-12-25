@@ -9,13 +9,13 @@ import { PublicShell } from "@/components/layout/public-shell";
 import { Hero } from "@/components/home/hero";
 import { CategoryGrid } from "@/components/home/category-grid";
 import { NewsletterSignup } from "@/components/home/newsletter-signup";
+import { GuideCard } from "@/components/guides/guide-card";
 import { SpotlightRow } from "@/components/ads/spotlight-row";
 import { ProductCard, ProductRankRow } from "@/components/product/product-card";
 import { LaunchTabs, type SortMode } from "@/components/product/launch-tabs";
 import { FirstLaunchState, EmptyState } from "@/components/shared/states";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { Card } from "@/components/ui/card";
-import { formatDate } from "@/lib/format";
 import { getCategoryCounts, getTopProducts, listProducts } from "@/features/products/service";
 import { listGuides } from "@/features/guides/service";
 import { launchesQuerySchema } from "@orindle/shared";
@@ -160,24 +160,9 @@ export default async function HomePage({ searchParams }: { searchParams: SearchP
               description="Practical playbooks for launching and growing a product."
               action={{ label: "All guides", href: "/guides" }}
             />
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {guides.map((guide) => (
-                <Card key={guide.slug} className="flex flex-col gap-2 p-4">
-                  <h3 className="text-sm font-semibold text-foreground">
-                    <Link
-                      href={`/guides/${guide.slug}`}
-                      className="underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                    >
-                      {guide.title}
-                    </Link>
-                  </h3>
-                  <p className="line-clamp-2 text-xs leading-relaxed text-muted-foreground">
-                    {guide.excerpt}
-                  </p>
-                  <p className="mt-auto pt-2 text-[11px] text-muted-foreground">
-                    {formatDate(guide.publishedAt)} · {guide.readingMinutes} min read
-                  </p>
-                </Card>
+                <GuideCard key={guide.slug} guide={guide} />
               ))}
             </div>
           </section>
@@ -190,9 +175,7 @@ export default async function HomePage({ searchParams }: { searchParams: SearchP
             title="Stay in the loop"
             description="New launches and practical guides, once a week."
           />
-          <Card className="p-5">
-            <NewsletterSignup />
-          </Card>
+          <NewsletterSignup />
         </section>
 
         {/* Mission / founder section — real owner contact only. */}

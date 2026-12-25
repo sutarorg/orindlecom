@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Loader2, MailCheck, Send } from "lucide-react";
+import { Loader2, MailCheck, MailPlus, Send } from "lucide-react";
 
 import { apiPost, isNotConnected } from "@/lib/api-client";
 import { Button } from "@/components/ui/button";
@@ -10,7 +10,8 @@ import { toast } from "sonner";
 
 /**
  * Newsletter signup — explicit consent, clear success/error feedback.
- * Honest when the subscription service is not connected.
+ * Presented as a warm two-panel band: the pitch and an icon panel on the left,
+ * the form on the right. Honest when the subscription service is not connected.
  */
 export function NewsletterSignup() {
   const [email, setEmail] = useState("");
@@ -43,14 +44,14 @@ export function NewsletterSignup() {
 
   if (status === "success") {
     return (
-      <div className="flex items-center gap-3 rounded-xl border border-border bg-card p-5">
-        <span className="flex size-10 items-center justify-center rounded-full bg-[#FEFBE9] text-foreground">
-          <MailCheck className="size-5" aria-hidden="true" />
+      <div className="flex items-center gap-4 rounded-xl border border-border bg-highlight-butter p-6">
+        <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-xl bg-card text-foreground">
+          <MailCheck className="size-6" aria-hidden="true" />
         </span>
         <div>
-          <p className="text-sm font-semibold text-foreground">Subscribed</p>
-          <p className="text-sm text-muted-foreground">
-            Confirmation is on its way. Unsubscribe anytime.
+          <p className="text-base font-semibold text-foreground">Subscribed</p>
+          <p className="mt-0.5 text-sm text-muted-foreground">
+            Confirmation is on its way. One email a week — unsubscribe anytime.
           </p>
         </div>
       </div>
@@ -58,39 +59,65 @@ export function NewsletterSignup() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-2" noValidate>
-      <div className="flex flex-col gap-2 sm:flex-row">
-        <label htmlFor="newsletter-email" className="sr-only">
-          Email address
-        </label>
-        <Input
-          id="newsletter-email"
-          name="email"
-          type="email"
-          required
-          autoComplete="email"
-          placeholder="you@example.com"
-          value={email}
-          onChange={(event) => setEmail(event.target.value)}
-          className="h-11 border-border bg-card"
-        />
-        <Button type="submit" size="lg" className="h-11" disabled={status === "loading"}>
-          {status === "loading" ? (
-            <Loader2 className="size-4 animate-spin" aria-hidden="true" />
-          ) : (
-            <Send className="size-4" aria-hidden="true" />
-          )}
-          Subscribe
-        </Button>
+    <div className="grid overflow-hidden rounded-xl border border-border bg-card md:grid-cols-[1fr_1.2fr]">
+      {/* Pitch panel */}
+      <div className="relative flex flex-col justify-center gap-3 bg-highlight-butter p-6">
+        <span className="inline-flex size-11 items-center justify-center rounded-xl bg-card text-foreground">
+          <MailPlus className="size-5" aria-hidden="true" />
+        </span>
+        <h3 className="text-lg font-bold text-foreground">
+          One useful email, every week
+        </h3>
+        <ul className="space-y-1.5 text-sm leading-relaxed text-foreground/80">
+          <li>· New launches worth a look</li>
+          <li>· Practical guides from the editorial team</li>
+          <li>· No spam, no selling your address</li>
+        </ul>
       </div>
-      <p className="text-xs text-muted-foreground">
-        One useful email a week about new launches and guides. No spam, unsubscribe anytime.
-      </p>
-      {status === "error" && message ? (
-        <p role="alert" className="text-sm font-medium text-destructive">
-          {message}
+
+      {/* Form panel */}
+      <form
+        onSubmit={handleSubmit}
+        noValidate
+        className="flex flex-col justify-center gap-2 p-6"
+      >
+        <label
+          htmlFor="newsletter-email"
+          className="text-sm font-semibold text-foreground"
+        >
+          Get the ORINDLE weekly
+        </label>
+        <div className="flex flex-col gap-2 sm:flex-row">
+          <Input
+            id="newsletter-email"
+            name="email"
+            type="email"
+            required
+            autoComplete="email"
+            placeholder="you@example.com"
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            className="h-11 border-border bg-background"
+          />
+          <Button type="submit" size="lg" className="h-11" disabled={status === "loading"}>
+            {status === "loading" ? (
+              <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+            ) : (
+              <Send className="size-4" aria-hidden="true" />
+            )}
+            Subscribe
+          </Button>
+        </div>
+        <p className="text-xs text-muted-foreground">
+          By subscribing you agree to receive ORINDLE emails. Consent is explicit
+          and you can withdraw it anytime.
         </p>
-      ) : null}
-    </form>
+        {status === "error" && message ? (
+          <p role="alert" className="text-sm font-medium text-destructive">
+            {message}
+          </p>
+        ) : null}
+      </form>
+    </div>
   );
 }

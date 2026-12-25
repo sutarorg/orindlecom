@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BookOpen, Clock } from "lucide-react";
 
 import { PublicShell } from "@/components/layout/public-shell";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { PageContainer } from "@/components/shared/section-heading";
 import { EmptyState } from "@/components/shared/states";
-import { Card } from "@/components/ui/card";
-import { formatDate } from "@/lib/format";
+import { GuideCard } from "@/components/guides/guide-card";
 import { listGuides } from "@/features/guides/service";
 
 export const metadata: Metadata = {
@@ -50,34 +48,9 @@ export default async function GuidesPage() {
               }
             />
           ) : (
-            <div className="grid gap-3 md:grid-cols-2">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {guides.map((guide) => (
-                <Link
-                  key={guide.slug}
-                  href={`/guides/${guide.slug}`}
-                  className="group rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  <Card className="flex h-full flex-col gap-2.5 p-5 transition-colors group-hover:border-foreground/20">
-                    <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[#FEFBE9] px-2.5 py-1 text-[11px] font-medium text-foreground">
-                      <BookOpen className="size-3.5" aria-hidden="true" />
-                      Guide
-                    </span>
-                    <h2 className="text-base font-semibold text-foreground md:text-lg">
-                      {guide.title}
-                    </h2>
-                    <p className="line-clamp-3 text-sm leading-relaxed text-muted-foreground">
-                      {guide.excerpt}
-                    </p>
-                    <p className="mt-auto flex items-center gap-3 pt-2 text-xs text-muted-foreground">
-                      <span>{guide.authorName}</span>
-                      <time dateTime={guide.publishedAt}>{formatDate(guide.publishedAt)}</time>
-                      <span className="inline-flex items-center gap-1">
-                        <Clock className="size-3.5" aria-hidden="true" />
-                        {guide.readingMinutes} min
-                      </span>
-                    </p>
-                  </Card>
-                </Link>
+                <GuideCard key={guide.slug} guide={guide} />
               ))}
             </div>
           )}

@@ -605,7 +605,7 @@ export const fixtureGuides: (GuideList & { detail: GuideDetail })[] = [
     authorName: "ORINDLE Editorial",
     publishedAt: iso(10),
     readingMinutes: 8,
-    coverImageUrl: null,
+    coverImageUrl: "/editorial/guide-launch-cover.svg",
     detail: {
       slug: "launch-your-first-saas-product",
       title: "How to launch your first SaaS product",
@@ -660,7 +660,7 @@ export const fixtureGuides: (GuideList & { detail: GuideDetail })[] = [
     authorName: "ORINDLE Editorial",
     publishedAt: iso(16),
     readingMinutes: 6,
-    coverImageUrl: null,
+    coverImageUrl: "/editorial/guide-tagline-cover.svg",
     detail: {
       slug: "writing-a-tagline-people-remember",
       title: "Writing a tagline people remember",
@@ -703,7 +703,7 @@ export const fixtureGuides: (GuideList & { detail: GuideDetail })[] = [
     authorName: "ORINDLE Editorial",
     publishedAt: iso(21),
     readingMinutes: 7,
-    coverImageUrl: null,
+    coverImageUrl: "/editorial/guide-checklist-cover.svg",
     detail: {
       slug: "pre-launch-checklist-for-indie-founders",
       title: "A pre-launch checklist for indie founders",

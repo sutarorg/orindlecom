@@ -93,7 +93,10 @@ export function ProductCard({
   );
 }
 
-/** Horizontal ranking row (homepage top-3 + directory list variant). */
+/**
+ * Horizontal ranking row for the homepage Top 3 — restrained pale-yellow
+ * highlight card (UI blueprint §6.1), with a rank medal icon.
+ */
 export function ProductRankRow({
   product,
   rank,
@@ -107,7 +110,7 @@ export function ProductRankRow({
     <li className={cn("min-w-0 list-none", className)}>
       <Link
         href={`/launches/${product.slug}`}
-        className="group flex min-w-0 items-center gap-3 rounded-xl border border-border bg-card p-3.5 transition-colors hover:border-foreground/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="group flex min-w-0 items-center gap-3 rounded-xl border border-foreground/10 bg-highlight-butter p-3.5 transition-colors hover:border-foreground/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <span
           aria-hidden="true"

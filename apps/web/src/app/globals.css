@@ -82,6 +82,17 @@
   /* ORINDLE warm surfaces (raw theme values, generate bg-surface-* utilities). */
   --color-surface-warm: #f7f5f3;
   --color-surface-cream: #fefbe9;
+
+  /*
+   * Light editorial highlight tints — decorative only (icon tiles, Spotlight
+   * accents, guide thumbnails). Warm/neutral derivatives of the approved
+   * palette; no blue/purple brand accent. Pair with --foreground for AA.
+   */
+  --color-highlight-butter: #fefbe9; /* approved accent — subtle emphasis */
+  --color-highlight-peach: #fbede4;
+  --color-highlight-sand: #f6efe7;
+  --color-highlight-clay: #f3e7e2;
+  --color-highlight-sage: #eef2ea;
 }
 
 @layer base {

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Abstract editorial cover: a large speech bubble with a quotation mark">
+  <rect width="1280" height="720" fill="#FCFAF8"/>
+  <circle cx="1120" cy="560" r="200" fill="#F2EDE9"/>
+  <circle cx="140" cy="150" r="120" fill="#FEFBE9"/>
+
+  <!-- speech bubble -->
+  <g>
+    <path d="M380 210 h520 a46 46 0 0 1 46 46 v180 a46 46 0 0 1 -46 46 h-300 l-70 74 v-74 h-150 a46 46 0 0 1 -46 -46 v-180 a46 46 0 0 1 46 -46 z" fill="#FEFBE9" stroke="#D7D6D4" stroke-width="3"/>
+    <!-- quote mark -->
+    <path d="M520 300 c-26 0 -44 20 -44 46 c0 30 22 52 50 52 c34 0 58 24 58 58 c0 30 -22 50 -50 50" fill="none" stroke="#0C0C0C" stroke-width="10" stroke-linecap="round"/>
+    <path d="M600 300 c-26 0 -44 20 -44 46 c0 30 22 52 50 52 c34 0 58 24 58 58 c0 30 -22 50 -50 50" fill="none" stroke="#0C0C0C" stroke-width="10" stroke-linecap="round" opacity="0.35"/>
+  </g>
+
+  <!-- ruled lines suggesting a written tagline -->
+  <rect x="420" y="540" width="380" height="12" rx="6" fill="#0C0C0C" opacity="0.85"/>
+  <rect x="420" y="572" width="250" height="12" rx="6" fill="#D7D6D4"/>
+</svg>

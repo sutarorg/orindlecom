@@ -11,6 +11,8 @@ const pages = [
   { name: "category", path: "/categories/ai-tools" },
   { name: "founder-profile", path: "/founders/mayaokonkwo" },
   { name: "submit", path: "/submit" },
+  { name: "guides", path: "/guides" },
+  { name: "categories", path: "/categories" },
 ];
 const widths = [1440, 1024, 768, 390, 320];
 

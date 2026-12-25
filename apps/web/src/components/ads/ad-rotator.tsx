@@ -143,30 +143,32 @@ export function HouseAdCard({
   label = "Advertise with ORINDLE",
   href = "/advertise",
   compact = false,
+  tint = "bg-muted/60",
   className,
 }: {
   label?: string;
   href?: string;
   compact?: boolean;
+  tint?: string;
   className?: string;
 }) {
   return (
     <div
       className={cn(
-        "flex flex-col items-center justify-center gap-1.5 rounded-lg border border-dashed border-border bg-muted/60 text-center",
+        "flex flex-col items-center justify-center gap-1.5 rounded-lg border border-dashed border-border text-center",
+        tint,
         compact ? "gap-1 px-2 py-2" : "px-3 py-8",
         className,
       )}
     >
-      <Megaphone
-        className={cn("text-muted-foreground", compact ? "size-3.5" : "size-5")}
-        aria-hidden="true"
-      />
+      <span className="inline-flex size-9 items-center justify-center rounded-lg bg-card text-foreground">
+        <Megaphone className={cn(compact ? "size-3.5" : "size-4")} aria-hidden="true" />
+      </span>
       <p className={cn("font-semibold text-foreground", compact ? "text-xs" : "text-sm")}>
         Advertise here
       </p>
       {!compact && (
-        <p className="max-w-[180px] text-xs leading-relaxed text-muted-foreground">
+        <p className="max-w-[200px] text-xs leading-relaxed text-muted-foreground">
           Reach founders and buyers discovering new products every day.
         </p>
       )}
