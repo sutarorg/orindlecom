@@ -1,3 +1,6 @@
 import type { MetadataRoute } from "next";
+import { absoluteUrl } from "@/lib/paths";
 
-export default function robots(): MetadataRoute.Robots { return { rules: { userAgent: "*", allow: "/", disallow: ["/api/", "/dashboard/", "/admin/", "/checkout/"] }, sitemap: "https://orindle.com/sitemap.xml" }; }
+export const dynamic = "force-static";
+
+export default function robots(): MetadataRoute.Robots { return { rules: { userAgent: "*", allow: "/", disallow: ["/api/", "/dashboard/", "/admin/", "/checkout/"] }, sitemap: absoluteUrl("/sitemap.xml") }; }

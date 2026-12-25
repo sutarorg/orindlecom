@@ -8,8 +8,11 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { EmptyState } from "@/components/empty-state";
 import { publicService } from "@/lib/services";
 import { SITE } from "@/lib/config";
+import { absoluteUrl } from "@/lib/paths";
 
-export async function generateMetadata({ params }: { params: Promise<{ username: string }> }): Promise<Metadata> { const { username } = await params; const founder = await publicService.getFounder(username); return { title: founder?.name ?? "Founder not found", description: founder?.bio, alternates: founder ? { canonical: `/founders/${username}` } : undefined }; }
+export async function generateStaticParams() { const founders = await publicService.listFounders(); return founders.map((founder) => ({ username: founder.username })); }
+
+export async function generateMetadata({ params }: { params: Promise<{ username: string }> }): Promise<Metadata> { const { username } = await params; const founder = await publicService.getFounder(username); return { title: founder?.name ?? "Founder not found", description: founder?.bio, alternates: founder ? { canonical: absoluteUrl(`/founders/${username}`) } : undefined }; }
 
 export default async function FounderPage({ params }: { params: Promise<{ username: string }> }) {
   const { username } = await params;

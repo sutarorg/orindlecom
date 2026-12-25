@@ -6,6 +6,9 @@ import { ArrowUpRight, BookOpen } from "lucide-react";
 import { PublicShell } from "@/components/public-shell";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { getGuideArtwork, guides } from "@/content/guides";
+import { absoluteUrl } from "@/lib/paths";
+
+export function generateStaticParams() { return guides.map((guide) => ({ slug: guide.slug })); }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
@@ -14,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: guide?.title ?? "Guide not found",
     description: guide?.description,
-    alternates: guide ? { canonical: `/guides/${slug}` } : undefined,
+    alternates: guide ? { canonical: absoluteUrl(`/guides/${slug}`) } : undefined,
     openGraph: artwork ? { images: [{ url: artwork.src, width: 1280, height: 720, alt: artwork.alt }] } : undefined,
     twitter: artwork ? { card: "summary_large_image", images: [artwork.src] } : undefined,
   };
