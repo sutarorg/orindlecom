@@ -1,0 +1,19 @@
+{
+  "name": "orindle",
+  "private": true,
+  "version": "0.1.0",
+  "description": "ORINDLE — Launch. Discover. Grow. SaaS and AI product discovery marketplace.",
+  "packageManager": "pnpm@12.30.1",
+  "scripts": {
+    "dev": "pnpm --filter @orindle/web dev",
+    "build": "pnpm --filter @orindle/web build",
+    "start": "pnpm --filter @orindle/web start",
+    "lint": "pnpm --filter @orindle/web lint",
+    "typecheck": "pnpm --filter @orindle/web typecheck",
+    "test": "pnpm --filter @orindle/web test",
+    "test:run": "pnpm --filter @orindle/web test:run"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

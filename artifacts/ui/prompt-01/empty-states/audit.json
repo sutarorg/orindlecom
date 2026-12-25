@@ -1,0 +1,151 @@
+{
+  "base": "http://127.0.0.1:3000",
+  "mode": "fixtures-disabled",
+  "generatedAt": "2026-12-24T19:37:18.558Z",
+  "pages": [
+    {
+      "page": "homepage-empty",
+      "url": "http://127.0.0.1:3000/",
+      "width": 1440,
+      "status": 200,
+      "overflow": false,
+      "consoleErrors": [
+        "WebSocket connection to 'ws://127.0.0.1:3000/_next/hmr?id=D0VV6Wgw2TpeyZzJX675Z' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3000/_next/hmr?id=D0VV6Wgw2TpeyZzJX675Z' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "pageErrors": []
+    },
+    {
+      "page": "homepage-empty",
+      "url": "http://127.0.0.1:3000/",
+      "width": 390,
+      "status": 200,
+      "overflow": false,
+      "consoleErrors": [
+        "WebSocket connection to 'ws://127.0.0.1:3000/_next/hmr?id=pRy0Yy_4awL6H6wv93rxC' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3000/_next/hmr?id=pRy0Yy_4awL6H6wv93rxC' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "pageErrors": []
+    },
+    {
+      "page": "launches-empty",
+      "url": "http://127.0.0.1:3000/launches",
+      "width": 1440,
+      "status": 200,
+      "overflow": false,
+      "consoleErrors": [
+        "WebSocket connection to 'ws://127.0.0.1:3000/_next/hmr?id=c5GEVONBcUkICGDkPZmgV' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3000/_next/hmr?id=c5GEVONBcUkICGDkPZmgV' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "pageErrors": []
+    },
+    {
+      "page": "launches-empty",
+      "url": "http://127.0.0.1:3000/launches",
+      "width": 390,
+      "status": 200,
+      "overflow": false,
+      "consoleErrors": [
+        "WebSocket connection to 'ws://127.0.0.1:3000/_next/hmr?id=x0oQ44dETbaPQZJFGdqE5' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3000/_next/hmr?id=x0oQ44dETbaPQZJFGdqE5' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "pageErrors": []
+    },
+    {
+      "page": "category-empty",
+      "url": "http://127.0.0.1:3000/categories/ai-tools",
+      "width": 1440,
+      "status": 200,
+      "overflow": false,
+      "consoleErrors": [
+        "WebSocket connection to 'ws://127.0.0.1:3000/_next/hmr?id=FEGHLG4sMaFslCPRApit8' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3000/_next/hmr?id=FEGHLG4sMaFslCPRApit8' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "pageErrors": []
+    },
+    {
+      "page": "category-empty",
+      "url": "http://127.0.0.1:3000/categories/ai-tools",
+      "width": 390,
+      "status": 200,
+      "overflow": false,
+      "consoleErrors": [
+        "WebSocket connection to 'ws://127.0.0.1:3000/_next/hmr?id=xKPQgnlUwaFIvQZIReI0n' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3000/_next/hmr?id=xKPQgnlUwaFIvQZIReI0n' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "pageErrors": []
+    },
+    {
+      "page": "founders-empty",
+      "url": "http://127.0.0.1:3000/founders",
+      "width": 1440,
+      "status": 200,
+      "overflow": false,
+      "consoleErrors": [
+        "WebSocket connection to 'ws://127.0.0.1:3000/_next/hmr?id=b6NrBIAmmEC15lxcEdWGc' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3000/_next/hmr?id=b6NrBIAmmEC15lxcEdWGc' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "pageErrors": []
+    },
+    {
+      "page": "founders-empty",
+      "url": "http://127.0.0.1:3000/founders",
+      "width": 390,
+      "status": 200,
+      "overflow": false,
+      "consoleErrors": [
+        "WebSocket connection to 'ws://127.0.0.1:3000/_next/hmr?id=t9IufWhV27Lvp293SEi7J' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3000/_next/hmr?id=t9IufWhV27Lvp293SEi7J' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "pageErrors": []
+    },
+    {
+      "page": "guides-empty",
+      "url": "http://127.0.0.1:3000/guides",
+      "width": 1440,
+      "status": 200,
+      "overflow": false,
+      "consoleErrors": [
+        "WebSocket connection to 'ws://127.0.0.1:3000/_next/hmr?id=Q1OKnj0iFCUqfsJt-uhqB' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3000/_next/hmr?id=Q1OKnj0iFCUqfsJt-uhqB' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "pageErrors": []
+    },
+    {
+      "page": "guides-empty",
+      "url": "http://127.0.0.1:3000/guides",
+      "width": 390,
+      "status": 200,
+      "overflow": false,
+      "consoleErrors": [
+        "WebSocket connection to 'ws://127.0.0.1:3000/_next/hmr?id=ngZI_53qI6s1sIBcL30Dq' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3000/_next/hmr?id=ngZI_53qI6s1sIBcL30Dq' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "pageErrors": []
+    },
+    {
+      "page": "submit-empty",
+      "url": "http://127.0.0.1:3000/submit",
+      "width": 1440,
+      "status": 200,
+      "overflow": false,
+      "consoleErrors": [
+        "WebSocket connection to 'ws://127.0.0.1:3000/_next/hmr?id=ntt7VnbguQgJ_bOA9mQVM' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3000/_next/hmr?id=ntt7VnbguQgJ_bOA9mQVM' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "pageErrors": []
+    },
+    {
+      "page": "submit-empty",
+      "url": "http://127.0.0.1:3000/submit",
+      "width": 390,
+      "status": 200,
+      "overflow": false,
+      "consoleErrors": [
+        "WebSocket connection to 'ws://127.0.0.1:3000/_next/hmr?id=lwel6jRmH19PyfCUvvewD' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "WebSocket connection to 'ws://127.0.0.1:3000/_next/hmr?id=lwel6jRmH19PyfCUvvewD' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "pageErrors": []
+    }
+  ]
+}

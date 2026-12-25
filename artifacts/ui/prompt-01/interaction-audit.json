@@ -1,0 +1,27 @@
+[
+  {
+    "name": "submit: hero URL auto-starts the crawl and loads the draft",
+    "ok": true,
+    "errors": []
+  },
+  {
+    "name": "submit: manual entry path is available without a crawl",
+    "ok": true,
+    "errors": []
+  },
+  {
+    "name": "header: mobile menu drawer opens and closes by keyboard",
+    "ok": true,
+    "errors": []
+  },
+  {
+    "name": "product: upvote from a signed-out visitor prompts sign-in",
+    "ok": true,
+    "errors": []
+  },
+  {
+    "name": "ads: rotation pause/next controls respond on the rails",
+    "ok": true,
+    "errors": []
+  }
+]
