@@ -1,0 +1,8 @@
+import type { MetadataRoute } from "next";
+import { categories } from "@/lib/config";
+import { guides } from "@/content/guides";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const routes = ["/", "/launches", "/categories", "/guides", "/founders", "/founders/tejas", "/advertise", "/pricing", "/contact", "/privacy", "/terms", "/cookies", ...categories.map((category) => `/categories/${category.slug}`), ...guides.map((guide) => `/guides/${guide.slug}`)];
+  return routes.map((route) => ({ url: `https://orindle.com${route}`, changeFrequency: route === "/" || route === "/launches" ? "daily" : "monthly", priority: route === "/" ? 1 : route === "/launches" ? 0.9 : 0.6 }));
+}
