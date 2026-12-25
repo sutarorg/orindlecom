@@ -1,0 +1,62 @@
+# ORINDLE — implementation and visual QA
+
+**Date:** 25 December 2026 (UTC)
+
+**Branch:** `arena/44f80ee2-orindlecom`
+
+**Base:** `843d3655d6fa3f9276a6708889aff550e7cafc8c` (`main`)
+
+## Reference and implementation comparison
+
+The supplied `Stackboo-Launch-Your-SaaS-or-AI-Product.png` is 1920 × 6661 px and was opened and visually inspected, including crops of the header/hero, board and lower sections. The implementation captures below were opened and reviewed at their actual dimensions. The Stackboo screenshot is a visual reference only; no Stackboo source, logos, mascot, founder likeness, badges, or product assets were copied.
+
+| Feature | Supplied reference | ORINDLE implementation |
+| --- | --- | --- |
+| Header | White; full width; bottom about y=80 | White; full width; 74px desktop, 64px mobile |
+| Rails | 4 left / 4 right; left x≈20–260; right x≈1660 | 4 left / 4 right; 240px rails at 1920px; left x=20, right x=1660 |
+| Main column | x≈290–1630; about 1340px | x=288–1632; 1344px at 1920px |
+| Hero badge | y≈150 | y=144 at 1920px; shows real UTC launch week 52 and Dec 21–27 |
+| Hero headline | y≈220 | y=220 at 1920px; two lines: `Launch your SaaS.` / `Get discovered.` |
+| URL form | y≈465 | y=465 at 1920px; 720px wide; validates and returns honest unavailable feedback |
+| Board heading | y≈810 | y=810 at 1920px; board starts y≈855 |
+| Board contents | 23 reference products; 1 sponsored row | Three honest empty ranks, then exactly 3 consecutive Spotlight house rows; no fake products, votes, or advertisers |
+| Lower sections | Six guides, categories, newsletter, founder and full-width footer | Six original guides with distinct 16:9 artwork above titles, descriptions and metadata; 30 icon-bearing category chips; newsletter consent, T avatar, exact heading `Hey, I'm Tejas 👋`, full-width footer |
+| Palette | Warm cream canvas, white surfaces, dark outlines and hard shadows | `#FFF8DD` canvas, `#FFFFFF` surfaces, `#FDF3CF` highlight, `#FFEEA2` CTA, `#D0C8AB` border, `#5D594E` secondary and `#171614` outlines |
+| Mobile | No supplied mobile reference screenshot | Sticky sponsored ticker, no rails, stacked submission/newsletter, responsive board and footer; no horizontal overflow at 320px or 390px |
+
+The shorter implementation page is deliberate: the supplied reference contains 23 real products, while this checkout has no published product data. The three empty rank positions and three Spotlight house positions are not seeded product records. The ORINDLE Rocket mark is shared by the header, footer, favicon and OG image. The hero uses separate transparent 240 × 320 left and right artwork crops, positioned at the sides behind the content; the original 1600 × 800 source remains bundled (33,026 bytes). All six original guide images are 1280 × 720 (24–38 KB each), displayed full width above the copy. The original newsletter star remains a locally optimized WebP (44,820 bytes); the OG PNG is 1200 × 630 (52,547 bytes).
+
+### Captures
+
+Generated locally with `node scripts/capture.mjs`; the `artifacts/` directory is ignored by Git.
+
+| Capture | Dimensions | Main column | Board top | Spotlight rows | Review |
+| --- | --- | --- | --- | --- | --- |
+| `home-desktop.png` | 1440 × 3782 | 984px | y≈703 | 3 | Inspected; Rocket mark, flanking hero art and stacked guide thumbnails render without overlap |
+| `home-wide.png` | 1920 × 4213 | 1344px | y≈855 | 3 | Inspected; key hero/board geometry aligns with supplied reference |
+| `home-mobile.png` | 390 × 5340 | 358px | y≈650 | 3 | Inspected; ticker, stacked controls, flanking art and full-width guide artwork |
+| `home-small-mobile.png` | 320 × 5489 | 288px | y≈657 | 3 | Inspected; no clipped controls or horizontal overflow |
+| `guides-desktop.png` | 1440 × 1884 | 984px | — | 0 | Six distinct 16:9 thumbnails above titles, descriptions and metadata; responsive two-column cards |
+| `guide-detail-desktop.png` | 1440 × 2284 | 984px | — | 0 | Matching 16:9 cover and readable article layout |
+| `guides-mobile.png` | 390 × 3186 | 358px | — | 0 | Six single-column cards; artwork, descriptions and metadata remain visible |
+| `guide-detail-mobile.png` | 390 × 2633 | 358px | — | 0 | Cover and article fit without horizontal overflow |
+| `categories-desktop.png` | 1440 × 2280 | 984px | — | 0 | All 30 categories display distinct Lucide icons |
+| `categories-mobile.png` | 390 × 4309 | 358px | — | 0 | All 30 category icons and labels remain visible |
+
+## Automated verification
+
+- `npm run typecheck` — passed.
+- `npm run lint` — passed.
+- `npm test` — 9/9 passed: slot counts, deterministic/no-duplicate scheduling, fair rotation, placement pools, eligibility, honest empty service data, mutation feedback, website validation and UTC ISO weeks.
+- `npm run test:e2e` — 7/7 passed: homepage shell/empty state, Rocket mark and two flanking hero images, search/submission/newsletter feedback, public route rendering and homepage-only Spotlight, hidden scrollbars with working scroll and hero geometry at 320/390/768/1024/1280/1440/1920/2560px, responsive 16:9 guide thumbnails above visible copy, all 30 distinct category icons, and every configured category/guide plus 404s/canonicals/robots/sitemap.
+- `npm run build` — passed; 13/13 static pages generated. `/`, `/launches`, `/launches/[slug]`, `/categories/[slug]`, `/founders/[username]`, `/guides/[slug]` and legal routes are server-rendered on demand; supporting public and metadata routes are statically rendered or redirected as appropriate.
+- Browser checks exercised search, URL submission, newsletter consent/feedback and mobile navigation behavior. No page errors were observed in the tested flows.
+
+Public routes covered: `/`, `/launches`, `/leaderboards` → `/launches`, `/launches/[slug]` (missing product returns 404), `/categories`, all 30 `/categories/[slug]` routes, `/founders`, `/founders/tejas`, `/guides`, all 6 `/guides/[slug]` routes, `/advertise`, `/pricing`, `/contact`, `/privacy`, `/terms`, `/cookies`, `/robots.txt` and `/sitemap.xml`. Missing category, founder and guide slugs return HTTP 404. A populated product detail page cannot be browser-tested honestly because no real published product exists; the detail UI and typed read/mutation boundaries are implemented without seeding demo data.
+
+## Known boundaries
+
+- The requested `saveweb2zip-com-stackboo-com.zip` and referenced `.webp` were absent from supplied attachments and workspace. Their DOM, Tailwind class inventory, asset filenames and font hashes were **not** independently inspected. The supplied README's archive description is recorded as a reported limitation in `RESEARCH_NOTES.md`, not verified archive content. The live Stackboo page was fetched as text; direct Chromium access failed with `ERR_CONNECTION_CLOSED`.
+- Frontend-only: no database, authentication, Dodo checkout, crawler, email delivery or production API is connected. Mutation boundaries explicitly return unavailable feedback; no fake success, traffic, campaigns, votes, availability or founder likeness is generated.
+- No field analytics are configured. Performance targets remain field p75 LCP ≤2.5s, INP <200ms and CLS <0.1; no universal 500ms full-page loading claim is made. Local interactions are designed to return immediate feedback without waiting on a fake backend.
+- Original assets: `public/icon.svg`, `public/og.svg`, `public/og.png`, `public/images/hero-background.webp`, `public/images/hero-left.webp`, `public/images/hero-right.webp`, `public/images/guides/*.webp` and `public/images/orindle-mascot.webp`. The founder avatar is a simple T, not a portrait.
