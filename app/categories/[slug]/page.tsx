@@ -9,18 +9,21 @@ import { CategoryChip } from "@/components/category-chip";
 import { categories } from "@/lib/config";
 import { publicService } from "@/lib/services";
 import type { PricingType, SortOrder } from "@/lib/types";
+import { absoluteUrl } from "@/lib/paths";
+
+export function generateStaticParams() { return categories.map((category) => ({ slug: category.slug })); }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const category = categories.find((item) => item.slug === slug);
-  return { title: category?.name ?? "Category not found", description: category?.description, alternates: category ? { canonical: `/categories/${slug}` } : undefined };
+  return { title: category?.name ?? "Category not found", description: category?.description, alternates: category ? { canonical: absoluteUrl(`/categories/${slug}`) } : undefined };
 }
 
 export default async function CategoryPage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const { slug } = await params;
   const category = categories.find((item) => item.slug === slug);
   if (!category) notFound();
-  const paramsQuery = await searchParams;
+  const paramsQuery: Record<string, string | string[] | undefined> = process.env.GITHUB_PAGES === "true" ? {} : await searchParams;
   const value = (key: string) => typeof paramsQuery[key] === "string" ? paramsQuery[key] as string : undefined;
   const query = { search: value("q") ?? value("search"), category: slug, sort: (value("sort") ?? "popular") as SortOrder, pricing: value("pricing") as PricingType | undefined };
   const data = await publicService.listProducts(query);

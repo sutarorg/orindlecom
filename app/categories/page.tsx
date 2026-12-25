@@ -4,8 +4,9 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CategoryChip } from "@/components/category-chip";
 import { categories } from "@/lib/config";
 import { publicService } from "@/lib/services";
+import { absoluteUrl } from "@/lib/paths";
 
-export const metadata: Metadata = { title: "Browse categories", description: "Explore independent products by category, from AI tools to developer products and everyday productivity.", alternates: { canonical: "/categories" } };
+export const metadata: Metadata = { title: "Browse categories", description: "Explore independent products by category, from AI tools to developer products and everyday productivity.", alternates: { canonical: absoluteUrl("/categories") } };
 
 export default async function Categories() {
   const counts = await publicService.getCategoryCounts();

@@ -23,6 +23,18 @@ npm run test:e2e
 
 For browser tests, install Chromium with `npx playwright install chromium` if it is not already available. To regenerate full-page captures, start the dev server on port 3000 and run `node scripts/capture.mjs`. Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` when using a custom Chromium executable.
 
+## GitHub Pages deployment
+
+The `.github/workflows/deploy-pages.yml` workflow builds a static export and deploys it to GitHub Pages from `main`. In repository settings, select **Pages → Build and deployment → Source: GitHub Actions**. The default project URL is `https://sutarorg.github.io/orindlecom/`; the build prefixes routes and assets with `/orindlecom` and disables server-only image optimization.
+
+To test the same export locally:
+
+```bash
+GITHUB_PAGES=true NEXT_PUBLIC_BASE_PATH=/orindlecom NEXT_PUBLIC_SITE_URL=https://sutarorg.github.io/orindlecom npm run build
+```
+
+The generated `out/` directory is ignored by Git. GitHub Pages hosts the frontend only; backend integrations remain disconnected.
+
 ## Scope
 
 - Next.js App Router, TypeScript, Tailwind CSS v4, shadcn/ui and Lucide React.

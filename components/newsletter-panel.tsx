@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ArrowUpRight, Check, Mail } from "lucide-react";
 import { publicService } from "@/lib/services";
 import { SITE } from "@/lib/config";
+import { withBasePath } from "@/lib/paths";
 
 export function NewsletterPanel() {
   const [email, setEmail] = useState("");
@@ -14,7 +15,7 @@ export function NewsletterPanel() {
   const [success, setSuccess] = useState(false);
   const [busy, setBusy] = useState(false);
   return <section className="newsletter-panel" aria-labelledby="newsletter-heading">
-    <div className="newsletter-decoration" aria-hidden="true"><Image src="/images/orindle-mascot.webp" alt="" width={922} height={971} loading="lazy" sizes="80px" /></div>
+    <div className="newsletter-decoration" aria-hidden="true"><Image src={withBasePath("/images/orindle-mascot.webp")} alt="" width={922} height={971} loading="lazy" sizes="80px" /></div>
     <div className="newsletter-title"><Mail size={22} /><h2 id="newsletter-heading">One email a week<span>.</span></h2></div>
     <p>The products worth knowing, straight from independent makers. A little discovery, once a week. No noise, no ads.</p>
     <form onSubmit={async (event) => { event.preventDefault(); setBusy(true); const result = await publicService.subscribeNewsletter(email, consent); setBusy(false); if (result.ok) { setSuccess(true); setMessage("You're on the list. Thanks for being here!"); } else setMessage(result.message); }}>

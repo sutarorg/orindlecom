@@ -2,7 +2,7 @@ import type { AdvertisingConfig, Category, DisplaySlot, Founder } from "@/lib/ty
 
 export const SITE = {
   name: "ORINDLE",
-  url: "https://orindle.com",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://orindle.com",
   email: "tejassutar.business@gmail.com",
   description: "A home for independent products. Discover new SaaS and AI tools, and launch what you've built. Free to submit. Ranked by the community.",
 };

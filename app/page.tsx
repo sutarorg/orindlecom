@@ -13,11 +13,12 @@ import { FounderIntro } from "@/components/founder-intro";
 import { categories } from "@/lib/config";
 import { guides } from "@/content/guides";
 import { publicService } from "@/lib/services";
+import { absoluteUrl } from "@/lib/paths";
 
-export const metadata: Metadata = { alternates: { canonical: "/" } };
+export const metadata: Metadata = { alternates: { canonical: absoluteUrl("/") } };
 
 export default async function Home({ searchParams }: { searchParams: Promise<{ week?: string }> }) {
-  const { week } = await searchParams;
+  const week = process.env.GITHUB_PAGES === "true" ? undefined : (await searchParams).week;
   const data = await publicService.listProducts({ week });
   const categoryCounts = await publicService.getCategoryCounts();
   return <PublicShell>

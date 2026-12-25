@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { PublicShell } from "@/components/public-shell";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { SITE } from "@/lib/config";
+import { absoluteUrl } from "@/lib/paths";
 
 const pages: Record<string, { title: string; intro: string; sections: { title: string; body: string }[] }> = {
   privacy: { title: "Privacy policy", intro: "A straightforward explanation of how this ORINDLE frontend handles your information.", sections: [{ title: "What this frontend collects", body: "This frontend does not send or store newsletter emails, product submissions or account details. Form entries stay in your browser until a real service is connected. No analytics or advertising tracking is enabled in this phase." }, { title: "Contact and public information", body: "If you email Tejas, your email provider handles that message. Public product and founder information, when connected, should only include details the owner chooses to publish. Private emails and analytics are not shown on public profiles." }, { title: "Questions and requests", body: `Contact ${SITE.email} for privacy questions or requests. This policy must be reviewed before enabling production analytics, authentication, email delivery or payments.` }] },
@@ -10,6 +11,8 @@ const pages: Record<string, { title: string; intro: string; sections: { title: s
   cookies: { title: "Cookies", intro: "You should know what runs in your browser.", sections: [{ title: "This frontend", body: "ORINDLE's public frontend does not set analytics or advertising cookies. It does not load third-party tracking scripts. Your form entries are kept only in the current page state." }, { title: "Future services", body: "Authentication, analytics and payments may require cookies when connected in a later phase. Any required consent controls and updated disclosures must be implemented before those services are enabled." }, { title: "Questions", body: `Email ${SITE.email} if you have a question about privacy or cookies.` }] },
 };
 
-export async function generateMetadata({ params }: { params: Promise<{ legal: string }> }): Promise<Metadata> { const { legal } = await params; return { title: pages[legal]?.title ?? "Page not found", alternates: pages[legal] ? { canonical: `/${legal}` } : undefined }; }
+export function generateStaticParams() { return Object.keys(pages).map((legal) => ({ legal })); }
+
+export async function generateMetadata({ params }: { params: Promise<{ legal: string }> }): Promise<Metadata> { const { legal } = await params; return { title: pages[legal]?.title ?? "Page not found", alternates: pages[legal] ? { canonical: absoluteUrl(`/${legal}`) } : undefined }; }
 
 export default async function LegalPage({ params }: { params: Promise<{ legal: string }> }) { const { legal } = await params; const page = pages[legal]; if (!page) notFound(); return <PublicShell><article className="inner-page legal-page"><Breadcrumbs items={[{ label: page.title }]} /><header className="page-heading"><div><span className="eyebrow">CLEAR AND SIMPLE</span><h1>{page.title}<span>.</span></h1><p>{page.intro}</p></div></header><div className="guide-body">{page.sections.map((section) => <section key={section.title}><h2>{section.title}</h2><p>{section.body}</p></section>)}</div></article></PublicShell>; }

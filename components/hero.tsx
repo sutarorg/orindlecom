@@ -3,14 +3,15 @@ import { CalendarDays, Sparkles } from "lucide-react";
 import { SubmissionForm } from "@/components/submission-form";
 import { getLaunchWeek, getWeekLabel } from "@/lib/weeks";
 import { publicService } from "@/lib/services";
+import { withBasePath } from "@/lib/paths";
 
 export async function Hero() {
   const week = getLaunchWeek();
   const analytics = await publicService.getAnalytics();
   return <section className="hero" aria-labelledby="hero-heading">
     <div className="hero-background" aria-hidden="true">
-      <Image className="hero-decoration hero-decoration-left" src="/images/hero-left.webp" alt="" width={240} height={320} priority unoptimized sizes="(max-width: 767px) 85px, (max-width: 1399px) 120px, 180px" />
-      <Image className="hero-decoration hero-decoration-right" src="/images/hero-right.webp" alt="" width={240} height={320} priority unoptimized sizes="(max-width: 767px) 85px, (max-width: 1399px) 120px, 180px" />
+      <Image className="hero-decoration hero-decoration-left" src={withBasePath("/images/hero-left.webp")} alt="" width={240} height={320} priority unoptimized sizes="(max-width: 767px) 85px, (max-width: 1399px) 120px, 180px" />
+      <Image className="hero-decoration hero-decoration-right" src={withBasePath("/images/hero-right.webp")} alt="" width={240} height={320} priority unoptimized sizes="(max-width: 767px) 85px, (max-width: 1399px) 120px, 180px" />
     </div>
     <div className="launch-cycle"><CalendarDays size={15} aria-hidden="true" /><span>Launch week {week.number}</span><span className="cycle-dot">•</span><span>{getWeekLabel(week)}</span></div>
     <h1 id="hero-heading">Launch your SaaS.<br />Get discovered<span className="hero-period">.</span></h1>

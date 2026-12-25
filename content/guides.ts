@@ -1,3 +1,5 @@
+import { withBasePath } from "@/lib/paths";
+
 export interface Guide {
   slug: string;
   title: string;
@@ -17,7 +19,7 @@ const artworkAlts: Record<string, string> = {
 };
 
 export function getGuideArtwork(slug: string) {
-  return { src: `/images/guides/${slug}.webp`, alt: artworkAlts[slug] ?? "Original illustration for an ORINDLE maker guide" };
+  return { src: withBasePath(`/images/guides/${slug}.webp`), alt: artworkAlts[slug] ?? "Original illustration for an ORINDLE maker guide" };
 }
 
 export const guides: Guide[] = [
