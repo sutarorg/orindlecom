@@ -12,7 +12,7 @@
   --font-heading: "Manrope Variable", Arial, sans-serif;
 }
 
-:root { --canvas:#fff8dd; --paper:#fff; --highlight:#fdf3cf; --yellow:#ffeea2; --ink:#171614; --text:#282720; --muted:#625d50; --border:#d0c8ab; --line:#e6dfcb; }
+:root { --canvas:#fff8dd; --paper:#fff; --highlight:#fdf3cf; --yellow:#ffeea2; --ink:#171614; --text:#282720; --muted:#5d594e; --border:#d0c8ab; --line:#e6dfcb; }
 * { box-sizing:border-box; }
 html { scroll-behavior:smooth; scroll-padding-top:100px; scrollbar-width:none; -ms-overflow-style:none; }
 html::-webkit-scrollbar,body::-webkit-scrollbar { display:none; width:0; height:0; }
@@ -36,8 +36,8 @@ h1,h2,h3 { font-family:"Manrope Variable",Arial,sans-serif; }
 ul,ol { margin:0; padding:0; }
 ::selection { background:var(--yellow); color:var(--ink); }
 .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
-.skip-link { position:fixed; top:-60px; left:16px; z-index:100; padding:10px 16px; background:var(--yellow); border:2px solid var(--ink); border-radius:6px; }
-.skip-link:focus { top:12px; }
+.skip-link { position:fixed; top:-60px; left:16px; z-index:100; padding:10px 16px; background:var(--yellow); border:2px solid var(--ink); border-radius:6px; opacity:0; pointer-events:none; }
+.skip-link:focus { top:12px; opacity:1; pointer-events:auto; }
 .muted { color:var(--muted); }
 .text-link { display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; white-space:nowrap; }
 .text-link:hover,.inline-link:hover { text-decoration:underline; text-underline-offset:3px; }

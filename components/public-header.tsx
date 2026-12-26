@@ -16,7 +16,7 @@ export function PublicHeader() {
       <Brand />
       <nav className="desktop-nav" aria-label="Main navigation">
         <Link href="/launches" className={pathname === "/launches" ? "active" : ""}>Leaderboards</Link>
-        <Link href="/advertise" className={pathname === "/advertise" ? "active" : ""}>Advertise</Link>
+        <Link href="/advertise" className={pathname.startsWith("/advertise") || pathname.startsWith("/book") ? "active" : ""}>Advertise</Link>
         <Link href="/guides" className="optional-nav">Guides</Link>
       </nav>
       <div className="header-actions">

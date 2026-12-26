@@ -1,6 +1,14 @@
 # ORINDLE — implementation and visual QA
 
-**Date:** 25 December 2026 (UTC)
+## Prompt 02 — advertising and booking (26 December 2026 UTC)
+
+- Branch: `arena/a6bf96ef-orindlecom`, based on `c82f74a178e7ff8246eddea3d5580bbe8a1e5ff9`. The screenshot and correct Stackboo ZIP were inspected before implementation; archive limitations and the 25/26 December date discrepancy are recorded in `RESEARCH_NOTES.md`.
+- All seven routes were captured at 1440 × 1000 (desktop), 768 × 1024 (tablet) and 390 × 844 (mobile), 21 full-page route screenshots plus 12 wizard details/preview/review screenshots under `artifacts/advertising/`. The overview, Sidebar and Spotlight detail, booking, success and cancellation captures were reviewed; no overflow or page errors were observed. The captures are reproducible with `LD_LIBRARY_PATH=/tmp/orindle-libs/lib PLAYWRIGHT_CHROMIUM_EXECUTABLE=/tmp/chromium node scripts/capture-advertising.mjs` while the dev server is running.
+- Visual evidence: full-width white header/footer, warm canvas and cards, 4+4 Sidebar rails on public information pages, sticky mobile ticker, original diagrams, and no rails/ticker in booking/return pages. The public founder remains “Hey, I'm Tejas 👋” with the T avatar; no Stackboo assets or branding were copied.
+- Verification passed: `npm run typecheck`, `npm run lint`, 13/13 unit tests, 16/16 Playwright tests, normal `npm run build` (60/60) and GitHub Pages static export (60/60). Automated checks cover linked routes, exact recurring prices, honest unavailable inventory and checkout, validation, live previews, Spotlight position selection constraints, cancellation/success, focus/hidden-tab pause, reduced motion, next/previous controls and no overflow from 320px through 1920px. The browser return URL is never treated as proof of checkout success.
+- Frontend-only boundary: live availability remains a skeleton with explicit unavailable copy; Dodo checkout and dashboard verification are not connected. No campaign, order, subscription, advertiser, availability count, traffic, or testimonial is fabricated.
+
+## Historical Prompt 01 — public frontend (25 December 2026 UTC)
 
 **Branch:** `arena/44f80ee2-orindlecom`
 
@@ -56,7 +64,7 @@ Public routes covered: `/`, `/launches`, `/leaderboards` → `/launches`, `/laun
 
 ## Known boundaries
 
-- The requested `saveweb2zip-com-stackboo-com.zip` and referenced `.webp` were absent from supplied attachments and workspace. Their DOM, Tailwind class inventory, asset filenames and font hashes were **not** independently inspected. The supplied README's archive description is recorded as a reported limitation in `RESEARCH_NOTES.md`, not verified archive content. The live Stackboo page was fetched as text; direct Chromium access failed with `ERR_CONNECTION_CLOSED`.
+- At the historical Prompt 01 stage, the requested ZIP and referenced `.webp` were absent from supplied attachments and workspace. Their DOM, Tailwind class inventory, asset filenames and font hashes were **not** independently inspected at that stage; the supplied README's archive description was recorded as a reported limitation. The correct Stackboo ZIP was subsequently supplied and inspected for Prompt 02 as documented above and in `RESEARCH_NOTES.md`. The live Stackboo page was fetched as text; direct Chromium access failed with `ERR_CONNECTION_CLOSED`.
 - Frontend-only: no database, authentication, Dodo checkout, crawler, email delivery or production API is connected. Mutation boundaries explicitly return unavailable feedback; no fake success, traffic, campaigns, votes, availability or founder likeness is generated.
 - No field analytics are configured. Performance targets remain field p75 LCP ≤2.5s, INP <200ms and CLS <0.1; no universal 500ms full-page loading claim is made. Local interactions are designed to return immediate feedback without waiting on a fake backend.
 - Original assets: `public/icon.svg`, `public/og.svg`, `public/og.png`, `public/images/hero-background.webp`, `public/images/hero-left.webp`, `public/images/hero-right.webp`, `public/images/guides/*.webp` and `public/images/orindle-mascot.webp`. The founder avatar is a simple T, not a portrait.
