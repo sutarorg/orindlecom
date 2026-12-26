@@ -36,6 +36,54 @@ test("guide artwork stays 16:9 above readable titles, descriptions and metadata"
   }
 });
 
+test("founder identity stays below the banner at mobile and desktop widths", async ({ page }) => {
+  for (const width of [320, 390, 768, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/founders/tejas");
+    const banner = page.locator(".founder-cover");
+    const identity = page.locator(".founder-profile-header h1");
+    await expect(identity).toBeVisible();
+    const geometry = await identity.evaluate((element) => {
+      const name = element.getBoundingClientRect();
+      const cover = document.querySelector(".founder-cover")!.getBoundingClientRect();
+      const avatar = document.querySelector(".founder-profile-header .founder-avatar")!.getBoundingClientRect();
+      return { coverBottom: cover.bottom, nameTop: name.top, nameRight: name.right, avatarRight: avatar.right, avatarLeft: avatar.left };
+    });
+    expect(geometry.nameTop, `founder name at ${width}px`).toBeGreaterThanOrEqual(geometry.coverBottom + 8);
+    expect(geometry.nameRight).toBeLessThanOrEqual(width);
+    expect(geometry.avatarRight).toBeLessThan(width);
+    expect(geometry.avatarLeft).toBeGreaterThanOrEqual(0);
+    await expect(banner).toBeVisible();
+  }
+});
+
+test("pointer selection does not draw a rectangular button highlight", async ({ page }) => {
+  await page.goto("/");
+  const input = page.getByRole("textbox", { name: "Your product website URL" });
+  const submit = page.getByRole("button", { name: "Submit product", exact: true });
+  await input.fill("yourproduct.com");
+  await submit.hover();
+  await page.mouse.down();
+  await expect(submit).toBeFocused();
+  const focus = await submit.evaluate((element) => ({ button: getComputedStyle(element).outlineStyle, form: getComputedStyle(document.querySelector(".submission-form")!).outlineStyle, visible: element.matches(":focus-visible") }));
+  expect(focus).toEqual({ button: "none", form: "none", visible: false });
+  await page.mouse.up();
+  await expect(page.getByRole("status")).toContainText("Publishing isn't connected yet");
+  expect(await page.locator(".submission-form").evaluate((element) => getComputedStyle(element).outlineStyle)).toBe("none");
+  await submit.focus();
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Shift+Tab");
+  await expect(submit).toBeFocused();
+  const keyboardFocus = await submit.evaluate((element) => ({ outline: getComputedStyle(element).outlineStyle, decoration: getComputedStyle(element).textDecorationLine, visible: element.matches(":focus-visible") }));
+  expect(keyboardFocus.visible).toBe(true);
+  expect(keyboardFocus.outline).toBe("none");
+  expect(keyboardFocus.decoration).toBe("underline");
+  await page.goto("/founders/tejas");
+  const contact = page.locator(".founder-profile-actions").getByRole("link", { name: "Say hello" });
+  await contact.focus();
+  expect(await contact.evaluate((element) => getComputedStyle(element).outlineStyle)).toBe("none");
+});
+
 test("every category index entry displays its own visible icon", async ({ page }) => {
   for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 900 });
