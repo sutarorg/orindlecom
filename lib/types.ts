@@ -66,6 +66,8 @@ export interface Campaign {
   status: CampaignStatus;
   name: string;
   pitch: string;
+  headline?: string;
+  description?: string;
   url: string;
   logoUrl?: string;
   startsAt: string;

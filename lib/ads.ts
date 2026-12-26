@@ -13,7 +13,7 @@ export function eligibleCampaigns(campaigns: Campaign[], type: PlacementType, no
 export function scheduleCampaigns(campaigns: Campaign[], slots: DisplaySlot[], type: PlacementType, tick: number, now = Date.now()): (Campaign | null)[] {
   const pool = eligibleCampaigns(campaigns, type, now);
   if (pool.length === 0) return slots.map(() => null);
-  return slots.map((slot) => slot.index < pool.length ? pool[((tick % pool.length) + slot.index) % pool.length] : null);
+  return slots.map((slot) => slot.index < pool.length ? pool[(((tick % pool.length) + pool.length) % pool.length + slot.index) % pool.length] : null);
 }
 
 export function rotationTick(now = Date.now()) {
