@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
-import { categories } from "../../lib/config";
-import { guides } from "../../content/guides";
+import { categories } from "../../apps/web/lib/config";
+import { guides } from "../../apps/web/content/guides";
 
 test("homepage preserves the reference shell and honest empty state", async ({ page }) => {
   await page.goto("/");

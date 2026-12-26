@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { advertisingFormats, bookingService, emptyBookingDetails, normalizeWebsite, validateBookingDetails } from "../lib/advertising";
-import { advertisingConfig } from "../lib/config";
-import { scheduleCampaigns } from "../lib/ads";
-import { displaySlots } from "../lib/config";
-import type { Campaign } from "../lib/types";
+import { advertisingFormats, bookingService, emptyBookingDetails, normalizeWebsite, validateBookingDetails } from "../apps/web/lib/advertising";
+import { advertisingConfig } from "../apps/web/lib/config";
+import { scheduleCampaigns } from "../apps/web/lib/ads";
+import { displaySlots } from "../apps/web/lib/config";
+import type { Campaign } from "../apps/web/lib/types";
 
 const now = Date.UTC(2026, 11, 25);
 const campaigns: Campaign[] = Array.from({ length: 6 }, (_, index) => ({ id: `test-${index}`, type: index < 4 ? "sidebar" : "spotlight", status: "active", name: `Synthetic ${index}`, pitch: "Isolated test fixture", url: "https://example.com", startsAt: "2026-01-01", endsAt: "2027-01-01" }));

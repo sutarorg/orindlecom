@@ -1,0 +1,25 @@
+import Link from "next/link";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Megaphone, Monitor, Smartphone, Sparkles } from "lucide-react";
+import { Breadcrumbs } from "@/components/breadcrumbs";
+import { PublicShell } from "@/components/public-shell";
+import { DiagramLegend, PlacementDiagram } from "@/components/advertising-diagrams";
+import { AdvertisingFaq, AvailabilityStatus, InventoryNote, SponsorshipDisclosure } from "@/components/advertising-shared";
+import { SpotlightDemo } from "@/components/spotlight-demo";
+import { advertisingFormats } from "@/lib/advertising";
+import type { PlacementType } from "@/lib/types";
+
+export function AdvertisingDetail({ type }: { type: PlacementType }) {
+  const format = advertisingFormats[type];
+  const Icon = type === "sidebar" ? Megaphone : Sparkles;
+  const sidebar = type === "sidebar";
+  return <PublicShell><div className="inner-page advertising-page advertising-detail"><Breadcrumbs items={[{ label: "Advertise", href: "/advertise" }, { label: format.name }]} />
+    <header className="advertising-hero advertising-detail-hero"><span className="advertising-pill"><Icon size={15} aria-hidden="true" /> {format.eyebrow}</span><h1>{sidebar ? <>Make yourself<br className="advertising-break" /> at home<span>.</span></> : <>Put your product<br className="advertising-break" /> in the spotlight<span>.</span></>}</h1><p>{sidebar ? "A small, steady introduction beside the directory. Four cards on each side of desktop pages, with a sponsored ticker on mobile." : "Three horizontal banners, right after the top three homepage launches. More room to introduce what you’re building, without buying a ranking."}</p><div className="advertising-hero-actions"><Link className="button button-primary" href={format.bookingPath}>Book this spot<ArrowUpRight size={16} aria-hidden="true" /></Link><Link className="text-link" href="/advertise"><ArrowLeft size={15} aria-hidden="true" />Compare placements</Link></div></header>
+    <div className="advertising-detail-grid"><section className="advertising-detail-visual"><div className="advertising-visual-heading"><div><span className="eyebrow"><Icon size={15} aria-hidden="true" /> PLACEMENT PREVIEW</span><h2>{sidebar ? "A little room on either side." : "Right where the board begins."}</h2></div></div>{sidebar ? <PlacementDiagram type="sidebar" /> : <SpotlightDemo />}<DiagramLegend type={type} /></section><section className="advertising-detail-price"><div className="pricing-icon"><Icon size={26} aria-hidden="true" /></div><span className="eyebrow">THE {format.name.toUpperCase()} PLAN</span><h2>{format.name}<span>.</span></h2><div className="price"><span><strong>${format.price}</strong> USD / month</span></div><p className="advertising-per-campaign">Per campaign · monthly recurring subscription</p><ul>{format.benefits.map((benefit) => <li key={benefit}><Check size={16} aria-hidden="true" />{benefit}</li>)}</ul><Link className="button button-primary" href={format.bookingPath}>Book this spot<ArrowUpRight size={16} aria-hidden="true" /></Link><p className="advertising-price-note">Renews monthly until canceled. Cancel before the next renewal to stop future charges.</p></section></div>
+    <AvailabilityStatus type={type} />
+    <section className="advertising-section advertising-placement-info"><div className="advertising-section-heading"><span className="eyebrow">HOW IT SHOWS UP</span><h2>{sidebar ? "The same idea, wherever you browse." : "Three positions. One clear placement."}</h2></div><div className="advertising-info-grid"><article><div className="advertising-info-icon"><Monitor size={22} aria-hidden="true" /></div><h3>{sidebar ? "4 + 4 on desktop" : "Immediately after the top three"}</h3><p>{sidebar ? "Four physical cards are shown on the left and four on the right. The rails stay sticky while visitors browse; only Sidebar campaigns can use these positions." : "The three banners appear directly after the top three homepage launches, in fixed order. They are not inserted into category, product or other public pages."}</p></article><article><div className="advertising-info-icon">{sidebar ? <Smartphone size={22} aria-hidden="true" /> : <Sparkles size={22} aria-hidden="true" />}</div><h3>{sidebar ? "A ticker on mobile" : "A separate 5-second rotation"}</h3><p>{sidebar ? "On smaller screens, a single sticky sponsored ticker replaces the rails. It uses the same Sidebar campaign pool and never duplicates campaigns in the same viewport." : "The Spotlight campaign pool is separate from Sidebar. Eligible campaigns rotate every 5 seconds with equal opportunity; no campaign is duplicated in the same viewport."}</p></article></div></section>
+    <InventoryNote />
+    <AdvertisingFaq />
+    <SponsorshipDisclosure />
+    <div className="advertising-contact"><div><h2>Looking for the other format<span>?</span></h2><p>Explore a different way to introduce your product.</p></div><Link className="text-link" href={sidebar ? "/advertise/spotlight" : "/advertise/sidebar"}>Explore {sidebar ? "Spotlight" : "Sidebar"}<ArrowRight size={16} aria-hidden="true" /></Link></div>
+  </div></PublicShell>;
+}

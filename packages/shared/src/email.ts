@@ -1,0 +1,8 @@
+export type EmailContent = { text: string; html: string };
+const escape = (value:string) => value.replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]!));
+export function renderTransactionalEmail(title:string,lines:string[],action?:{label:string;url:string}):EmailContent {
+  if(action){const url=new URL(action.url);if(!["https:","http:"].includes(url.protocol)||url.username||url.password)throw new Error("Email links must use public HTTP(S).");}
+  const text=[title,"",...lines,"",...(action?[`${action.label}: ${action.url}`]:[]),"ORINDLE · A home for independent products."].join("\n");
+  const html=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(title)}</title></head><body style="margin:0;background:#FFF8DD;color:#171614;font-family:Arial,sans-serif"><main style="max-width:600px;margin:32px auto;padding:28px;background:white;border:2px solid #171614;border-radius:8px"><p style="margin:0 0 20px;font-size:19px;font-weight:bold">orindle<span style="color:#5D594E">.</span></p><h1 style="font-size:28px;line-height:1.2">${escape(title)}</h1>${lines.map(line=>`<p style="line-height:1.65;color:#5D594E">${escape(line)}</p>`).join("")}${action?`<p><a style="display:inline-block;background:#FFEEA2;color:#171614;padding:12px 18px;border:2px solid #171614;border-radius:6px;text-decoration:none;font-weight:bold" href="${escape(action.url)}">${escape(action.label)}</a></p>`:""}<p style="font-size:12px;color:#5D594E">ORINDLE · A home for independent products.</p></main></body></html>`;
+  return {text,html};
+}

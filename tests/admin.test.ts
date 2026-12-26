@@ -12,11 +12,11 @@ import {
   emptyAdminData,
   filterAdminRows,
   validateAllocation,
-} from "../lib/admin";
-import { adminService } from "../lib/admin-service";
-import { advertisingConfig } from "../lib/config";
-import { advertisingFormats } from "../lib/advertising";
-import { scheduleCampaigns } from "../lib/ads";
+} from "../apps/web/lib/admin";
+import { adminService } from "../apps/web/lib/admin-service";
+import { advertisingConfig } from "../apps/web/lib/config";
+import { advertisingFormats } from "../apps/web/lib/advertising";
+import { scheduleCampaigns } from "../apps/web/lib/ads";
 
 const campaign = {
   id: "test",

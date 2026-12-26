@@ -1,0 +1,26 @@
+import { z } from "zod";
+import { cookies } from "next/headers";
+import { AppError, body, cookieClient, currentUser, database, databaseConfigured, fail, ip, json, rate, validate } from "@/lib/server/db";
+import { safeAuthRedirect } from "@/lib/auth-paths";
+import { emailSchema } from "@orindle/shared";
+
+const base=()=>process.env.NEXT_PUBLIC_SITE_URL || "https://orindle.com";
+const password=z.string().min(8).max(128);
+const redirect=(value:unknown)=>value==="/reset-password"||value==="/verify-email"?value:safeAuthRedirect(typeof value==="string"?value:null);
+export async function authApi(parts:string[],request:Request) {
+  const action=parts[0]; const client=await cookieClient();
+  if(!client) throw new AppError(503,"unavailable","Authentication is not configured. No account or session was changed.");
+  if(action==="session" && request.method==="GET") { const user=await currentUser(); return json({user:user?{id:user.id,email:user.email,name:user.user_metadata?.name ?? "Maker"}:null}); }
+  if(action==="verify" && request.method==="GET") { const user=await currentUser(); return json({status:user?.email_confirmed_at?"verified":"pending"}); }
+  if(action==="recovery" && request.method==="GET") { const user=await currentUser(); const recovery=(await cookies()).get("orindle_recovery")?.value; return json({status:user && recovery===user.id?"ready":"invalid"}); }
+  if(request.method!=="POST") throw new AppError(405,"method_not_allowed","Method not allowed.");
+  const input=await body(request); const data=input && typeof input==="object"?input as Record<string,unknown>:{};
+  if(action==="logout") { const result=await client.auth.signOut(); if(result.error) throw new AppError(503,"unavailable","Sign-out could not be confirmed."); return json({signedOut:true}); }
+  await rate(`auth:${action}:${ip(request)}`,20,900);
+  if(action==="login") { const values=validate(z.object({email:emailSchema,password:z.string().min(1).max(128),next:z.string().optional()}),data); const result=await client.auth.signInWithPassword({email:values.email,password:values.password}); if(result.error) { if(result.error.code==="email_not_confirmed") throw new AppError(403,"email_not_confirmed","Verify your email first."); if(result.error.status===429) throw new AppError(429,"rate_limited","Too many attempts. Please wait."); throw new AppError(401,"invalid_credentials","That email and password do not match."); } return json({userId:result.data.user?.id,redirectTo:redirect(values.next)}); }
+  if(action==="signup") { const values=validate(z.object({fullName:z.string().trim().min(2).max(100),email:emailSchema,password,confirmPassword:z.string(),terms:z.literal(true),newsletter:z.boolean().optional(),next:z.string().optional()}).refine(v=>v.password===v.confirmPassword,{path:["confirmPassword"],message:"Passwords do not match."}),data); const result=await client.auth.signUp({email:values.email,password:values.password,options:{data:{name:values.fullName},emailRedirectTo:`${base()}/auth/callback?next=${encodeURIComponent(redirect(values.next))}`}}); if(result.error) throw new AppError(result.error.status===429?429:400,result.error.status===429?"rate_limited":"validation",result.error.status===429?"Too many attempts. Please wait.":"This account could not be created. Check your details or sign in if you already have an account."); if(result.data.user && databaseConfigured() && values.newsletter) { const insert=await database().from("newsletter_subscribers").upsert({email:values.email,consent_at:new Date().toISOString(),unsubscribed_at:null},{onConflict:"email"}); if(insert.error) fail(insert.error); } return json({verificationRequired:!result.data.session}); }
+  if(action==="forgot") { const values=validate(z.object({email:emailSchema}),data); const result=await client.auth.resetPasswordForEmail(values.email,{redirectTo:`${base()}/auth/callback?next=/reset-password&type=recovery`}); if(result.error) throw new AppError(result.error.status===429?429:503,result.error.status===429?"rate_limited":"unavailable","A reset email could not be requested. Please try again."); return json({requested:true}); }
+  if(action==="resend") { const values=validate(z.object({email:emailSchema}),data); const result=await client.auth.resend({type:"signup",email:values.email,options:{emailRedirectTo:`${base()}/auth/callback?next=/verify-email`}}); if(result.error) throw new AppError(result.error.status===429?429:503,result.error.status===429?"rate_limited":"unavailable","A verification email could not be requested. Please try again."); return json({requested:true}); }
+  if(action==="reset") { const user=await currentUser(); const recovery=(await cookies()).get("orindle_recovery")?.value; if(!user || recovery!==user.id) throw new AppError(401,"session_missing","Open the latest recovery link from your email."); const values=validate(z.object({password,confirmPassword:z.string()}).refine(v=>v.password===v.confirmPassword,{path:["confirmPassword"],message:"Passwords do not match."}),data); const result=await client.auth.updateUser({password:values.password}); if(result.error) throw new AppError(400,"invalid_link","The recovery session is invalid or expired. Request a new link."); (await cookies()).delete("orindle_recovery"); return json({updated:true}); }
+  throw new AppError(404,"not-found","Auth endpoint not found.");
+}

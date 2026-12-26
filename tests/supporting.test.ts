@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { faqGroups } from "../content/faq";
-import { getGuideSectionId, guides } from "../content/guides";
-import { policies } from "../content/legal";
-import { advertisingFormats } from "../lib/advertising";
-import { advertisingPriceLabel, ORINDLE_PRICING } from "../lib/pricing";
-import { renderNewsletterEmail } from "../lib/email-template";
-import { supportService } from "../lib/support-service";
+import { faqGroups } from "../apps/web/content/faq";
+import { getGuideSectionId, guides } from "../apps/web/content/guides";
+import { policies } from "../apps/web/content/legal";
+import { advertisingFormats } from "../apps/web/lib/advertising";
+import { advertisingPriceLabel, ORINDLE_PRICING } from "../apps/web/lib/pricing";
+import { renderNewsletterEmail } from "../apps/web/lib/email-template";
+import { supportService } from "../apps/web/lib/support-service";
 
 test("supporting pricing and FAQ use the same central monthly configuration", () => {
   assert.equal(ORINDLE_PRICING.sidebar, 99);

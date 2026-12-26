@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { authRoutes, cooldownSeconds, emptyAuthValues, formatCooldown, passwordStrength, safeAuthRedirect, safeReturnTarget, validateAuth } from "../lib/auth";
-import { authErrorFeedback, authService } from "../lib/auth-service";
-import { authHref, isAuthPath } from "../lib/auth-paths";
+import { authRoutes, cooldownSeconds, emptyAuthValues, formatCooldown, passwordStrength, safeAuthRedirect, safeReturnTarget, validateAuth } from "../apps/web/lib/auth";
+import { authErrorFeedback, authService } from "../apps/web/lib/auth-service";
+import { authHref, isAuthPath } from "../apps/web/lib/auth-paths";
 
 const valid = { ...emptyAuthValues, fullName: "Tejas Sutar", email: "maker@example.com", password: "unique passphrase 123", confirmPassword: "unique passphrase 123", terms: true };
 
@@ -50,6 +50,7 @@ test("return targets are same-origin, non-auth paths and never carry secrets", (
   assert.equal(safeReturnTarget("/launches?sort=newest#top"), "/launches?sort=newest#top");
   assert.equal(safeReturnTarget("/launches?q=AI%20tools"), "/launches?q=AI%20tools");
   assert.equal(safeReturnTarget("/dashboard"), "/dashboard");
+  assert.equal(safeReturnTarget("/dashboard/products/new?url=https%3A%2F%2Fexample.com%2Ftool"), "/dashboard/products/new?url=https%3A%2F%2Fexample.com%2Ftool");
   assert.equal(safeReturnTarget("/"), "/");
   for (const target of ["https://evil.example", "//evil.example", "/\\evil.example", "/%2f%2fevil.example", "/%5cevil.example", "/%252f%252fevil.example", "/a/../dashboard", "/%2e%2e/dashboard", "/login", "/signup/", "/forgot-password", "/reset-password", "/verify-email", "/auth/callback", "/api/private", "/_next/static", "/dashboard?token=secret", "/dashboard?email=maker%40example.com", "/dashboard?code=secret", "/dashboard?access_token=secret", "/dashboard?error=access_denied", "/dashboard?x=%0a", "javascript:alert(1)", " /dashboard", "/dashboard ", "/bad%escape", "/%00bad", "/a//b/../../dashboard"]) assert.equal(safeReturnTarget(target), null, target);
   assert.equal(safeAuthRedirect("https://evil.example"), "/dashboard");
