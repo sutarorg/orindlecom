@@ -3,6 +3,7 @@ import "@fontsource-variable/inter";
 import "@fontsource-variable/manrope";
 import "./globals.css";
 import "./advertising.css";
+import "./auth.css";
 import { SITE } from "@/lib/config";
 import { withBasePath } from "@/lib/paths";
 

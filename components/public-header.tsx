@@ -1,12 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { Brand } from "@/components/brand";
 import { GlobalSearch } from "@/components/global-search";
-import { AuthDialog } from "@/components/auth-dialog";
+import { AuthLink } from "@/components/auth-link";
 
 export function PublicHeader() {
   const [menu, setMenu] = useState(false);
@@ -21,7 +21,7 @@ export function PublicHeader() {
       </nav>
       <div className="header-actions">
         <GlobalSearch />
-        <div className="desktop-signin"><AuthDialog /></div>
+        <div className="desktop-signin"><Suspense fallback={<Link href="/login" className="signin-button">Sign in</Link>}><AuthLink /></Suspense></div>
         <Link href="/#submit" className="button button-primary header-launch">Launch Now<ArrowUpRight size={16} aria-hidden="true" /></Link>
         <button className="icon-button mobile-menu-toggle" aria-label={menu ? "Close navigation" : "Open navigation"} aria-expanded={menu} aria-controls="mobile-nav" onClick={() => setMenu(!menu)}>{menu ? <X size={21} /> : <Menu size={21} />}</button>
       </div>
@@ -31,7 +31,7 @@ export function PublicHeader() {
       <Link href="/categories" onClick={() => setMenu(false)}>Categories</Link>
       <Link href="/guides" onClick={() => setMenu(false)}>Guides</Link>
       <Link href="/advertise" onClick={() => setMenu(false)}>Advertise</Link>
-      <AuthDialog mobile />
+      <Suspense fallback={<Link href="/login" className="mobile-signin" onClick={() => setMenu(false)}>Sign in</Link>}><AuthLink mobile onClick={() => setMenu(false)} /></Suspense>
     </nav>}
   </header>;
 }
