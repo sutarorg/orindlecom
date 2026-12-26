@@ -1,6 +1,6 @@
 # ORINDLE
 
-A warm, compact public discovery frontend for independent SaaS and AI products.
+A warm, compact public discovery and founder dashboard frontend for independent SaaS and AI products.
 
 ## Run locally
 
@@ -21,7 +21,7 @@ npm run build
 npm run test:e2e
 ```
 
-For browser tests, install Chromium with `npx playwright install chromium` if it is not already available. To regenerate full-page captures, start the dev server on port 3000 and run `node scripts/capture.mjs`. Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` when using a custom Chromium executable.
+For browser tests, install Chromium with `npx playwright install chromium` if it is not already available. To regenerate public captures, start the dev server on port 3000 and run `node scripts/capture.mjs`. Dashboard captures are generated with `node scripts/capture-dashboard.mjs`; `node scripts/smoke-dashboard.mjs` checks production and a local GitHub Pages export. Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` when using a custom Chromium executable.
 
 ## GitHub Pages deployment
 
@@ -39,12 +39,13 @@ The generated `out/` directory is ignored by Git. GitHub Pages hosts the fronten
 
 - Next.js App Router, TypeScript, Tailwind CSS v4, shadcn/ui and Lucide React.
 - Public homepage, launch directory, canonical leaderboard redirect, product detail, categories, founders and original guides.
-- Typed frontend-only service boundaries in `lib/services.ts`; no database, auth, payments, AI crawler or email delivery is connected.
+- Private-style founder dashboard at `/dashboard`: overview, products/editor, profile, saved products, bookings, advertisements, analytics, settings and notifications. The mobile Sheet, tablet collapse, local previews and explicit unavailable mutations are frontend-only; no current founder is impersonated.
+- Typed frontend-only service boundaries in `lib/services.ts`, `lib/auth-service.ts` and `lib/dashboard-service.ts`; no database, auth, payments, AI crawler or email delivery is connected.
 - No fake products, votes, analytics, campaigns or availability. Empty states are deliberate and truthful.
 - Exactly 8 Sidebar and 3 homepage-only Spotlight display positions. Campaign allocation is admin-configurable, not a hardcoded split.
 - `RESEARCH_NOTES.md` records official-source research, reference limitations and crawler runtime recommendations.
 - Original Rocket branding, separate left/right hero illustrations, six distinct 16:9 AI-generated guide illustrations and icons for all 30 categories are bundled or rendered locally.
-- `QA_REPORT.md` records screenshot review and verification results; full-page homepage, guide and category captures are generated locally in `artifacts/screenshots/` and ignored by Git.
+- `QA_REPORT.md` records screenshot review and verification results; public captures are in `artifacts/screenshots/` and dashboard captures in `artifacts/dashboard/`, both ignored by Git.
 
 ## Integration handoff
 
