@@ -1,10 +1,11 @@
 import type { PlacementType } from "@/lib/types";
+import { advertisingPriceLabel, ORINDLE_PRICING } from "@/lib/pricing";
 
 export const advertisingFormats = {
   sidebar: {
     name: "Sidebar",
-    price: 99,
-    priceLabel: "$99 USD / month",
+    price: ORINDLE_PRICING.sidebar,
+    priceLabel: advertisingPriceLabel("sidebar"),
     path: "/advertise/sidebar",
     bookingPath: "/book/sidebar",
     description: "A compact introduction beside the directory.",
@@ -13,8 +14,8 @@ export const advertisingFormats = {
   },
   spotlight: {
     name: "Spotlight",
-    price: 299,
-    priceLabel: "$299 USD / month",
+    price: ORINDLE_PRICING.spotlight,
+    priceLabel: advertisingPriceLabel("spotlight"),
     path: "/advertise/spotlight",
     bookingPath: "/book/spotlight",
     description: "A little more room to tell your story.",
@@ -24,7 +25,7 @@ export const advertisingFormats = {
 } as const satisfies Record<PlacementType, { name: string; price: number; priceLabel: string; path: string; bookingPath: string; description: string; eyebrow: string; benefits: string[] }>;
 
 export const advertisingFaq = [
-  { question: "Is this a one-time payment?", answer: "No. Sidebar is $99 USD / month and Spotlight is $299 USD / month per campaign. Each is a monthly recurring subscription, not a one-time purchase. The subscription renews each month until you cancel." },
+  { question: "Is this a one-time payment?", answer: `No. Sidebar is ${advertisingPriceLabel("sidebar")} and Spotlight is ${advertisingPriceLabel("spotlight")} per campaign. Each is a monthly recurring subscription, not a one-time purchase. The subscription renews each month until you cancel.` },
   { question: "How do I cancel?", answer: "You can cancel future renewals through your dashboard once account and billing management are connected. Cancel before the next renewal to stop future charges. No refund or prorated credit is promised here; any applicable refund terms will be shown before checkout." },
   { question: "How does rotation work?", answer: "Sidebar and Spotlight have separate pools. Eligible campaigns rotate every 5 seconds with equal opportunity, without duplicate campaigns in the same viewport. There are 8 physical Sidebar positions and 3 Spotlight positions, not 20 simultaneous positions." },
   { question: "What does the 20-campaign cap mean?", answer: "ORINDLE can have at most 20 active or bookable campaigns in total across both formats. The allocation between Sidebar and Spotlight is controlled by the admin and is not fixed in this frontend. The 11 physical display positions are separate from this campaign cap." },

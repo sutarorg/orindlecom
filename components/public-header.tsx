@@ -30,6 +30,8 @@ export function PublicHeader() {
       <Link href="/launches" onClick={() => setMenu(false)}>Leaderboards</Link>
       <Link href="/categories" onClick={() => setMenu(false)}>Categories</Link>
       <Link href="/guides" onClick={() => setMenu(false)}>Guides</Link>
+      <Link href="/about" onClick={() => setMenu(false)}>About</Link>
+      <Link href="/faq" onClick={() => setMenu(false)}>FAQ</Link>
       <Link href="/advertise" onClick={() => setMenu(false)}>Advertise</Link>
       <Suspense fallback={<Link href="/login" className="mobile-signin" onClick={() => setMenu(false)}>Sign in</Link>}><AuthLink mobile onClick={() => setMenu(false)} /></Suspense>
     </nav>}

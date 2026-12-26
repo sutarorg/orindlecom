@@ -5,6 +5,9 @@ import { ProductDetail } from "@/components/product-detail";
 import { publicService } from "@/lib/services";
 import { absoluteUrl } from "@/lib/paths";
 
+// Frontend-only: only the explicit 404 slug exists. Prompt 07 must change this when live products are connected.
+export const dynamicParams = false;
+
 // Static export requires one route even when no products exist; this slug renders 404.
 export function generateStaticParams() { return [{ slug: "__not-found__" }]; }
 
