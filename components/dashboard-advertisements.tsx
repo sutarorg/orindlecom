@@ -35,6 +35,7 @@ import {
 } from "@/lib/dashboard";
 import type { DashboardCampaign } from "@/lib/dashboard";
 import { dashboardService } from "@/lib/dashboard-service";
+import { formatAdvertisingPrice } from "@/lib/pricing";
 
 export function DashboardAdvertisements({
   campaigns,
@@ -148,7 +149,7 @@ export function DashboardAdvertisements({
           <DashboardEmpty
             icon={Megaphone}
             title="No advertisements to show"
-            description="No campaigns are connected to this account. Sidebar is $99/month and Spotlight is $299/month per campaign; placement and price stay separate."
+            description={`No campaigns are connected to this account. Sidebar is ${formatAdvertisingPrice("sidebar")}/month and Spotlight is ${formatAdvertisingPrice("spotlight")}/month per campaign; placement and price stay separate.`}
             action="Explore advertising"
             href="/advertise"
           />

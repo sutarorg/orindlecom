@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowRight, BookOpen, Search, Sparkles } from "lucide-react";
+import { ArrowRight, BookOpen, Search, SearchX, Sparkles } from "lucide-react";
 import { categories } from "@/lib/config";
 import { guides } from "@/content/guides";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -36,7 +36,7 @@ export function GlobalSearch() {
         <div className="search-results">
           {matchingCategories.length > 0 && <><p className="eyebrow">Categories</p>{matchingCategories.map((category) => <Link key={category.slug} href={`/categories/${category.slug}`} onClick={() => setOpen(false)}><Sparkles size={17} />{category.name}<ArrowRight size={15} /></Link>)}</>}
           {matchingGuides.length > 0 && <><p className="eyebrow">Maker guides</p>{matchingGuides.map((guide) => <Link key={guide.slug} href={`/guides/${guide.slug}`} onClick={() => setOpen(false)}><BookOpen size={17} />{guide.title}<ArrowRight size={15} /></Link>)}</>}
-          {query && matchingCategories.length === 0 && matchingGuides.length === 0 && <p className="muted">No categories or guides match “{query}”. Search launches to check published products.</p>}
+          {query && matchingCategories.length === 0 && matchingGuides.length === 0 && <div className="search-empty"><span aria-hidden="true"><SearchX size={23} strokeWidth={1.6}/></span><div><strong>No categories or guides match “{query}”.</strong><p>Search launches to check published products.</p></div></div>}
         </div>
         <p className="search-hint"><kbd>esc</kbd> to close <span>⌘ K to search from anywhere</span></p>
       </DialogContent>

@@ -32,6 +32,7 @@ import {
   type AdminData,
 } from "@/lib/admin";
 import { advertisingConfig } from "@/lib/config";
+import { formatAdvertisingPrice } from "@/lib/pricing";
 import { normalizeWebsite } from "@/lib/advertising";
 import { scheduleCampaigns } from "@/lib/ads";
 import {
@@ -212,7 +213,7 @@ export function AdminInventory({ data }: { data: AdminData }) {
                 Sidebar
               </span>
               <strong>
-                $99 <small>/ month</small>
+                {formatAdvertisingPrice("sidebar")} <small>/ month</small>
               </strong>
             </div>
             <div>
@@ -221,7 +222,7 @@ export function AdminInventory({ data }: { data: AdminData }) {
                 Spotlight
               </span>
               <strong>
-                $299 <small>/ month</small>
+                {formatAdvertisingPrice("spotlight")} <small>/ month</small>
               </strong>
             </div>
           </div>

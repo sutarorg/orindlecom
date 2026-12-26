@@ -9,6 +9,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { advertisingConfig, categories, founder, SITE } from "@/lib/config";
+import { advertisingPriceLabel } from "@/lib/pricing";
 import {
   adminDescriptions,
   adminSettingsTabs,
@@ -338,11 +339,11 @@ export function AdminSettings({ data }: { data: AdminData }) {
               <div className="admin-settings-grid">
                 <div className="admin-setting-value">
                   <span>Sidebar</span>
-                  <strong>$99 USD / month</strong>
+                  <strong>{advertisingPriceLabel("sidebar")}</strong>
                 </div>
                 <div className="admin-setting-value">
                   <span>Spotlight</span>
-                  <strong>$299 USD / month</strong>
+                  <strong>{advertisingPriceLabel("spotlight")}</strong>
                 </div>
                 <div className="admin-setting-value">
                   <span>Rotation</span>

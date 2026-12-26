@@ -24,6 +24,7 @@ export const founder: Founder = {
   username: "tejas",
   name: "Tejas",
   bio: "I'm building ORINDLE to give independent makers a simple place to share what they're building and help people discover useful products. I believe a good idea deserves to be found, without a big launch budget.",
+  avatarUrl: "/images/tejas.webp",
   verifiedMaker: false,
   socialLinks: [],
   products: 0,

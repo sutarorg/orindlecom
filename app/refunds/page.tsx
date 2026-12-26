@@ -1,0 +1,16 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { Breadcrumbs } from "@/components/breadcrumbs";
+import { PublicShell } from "@/components/public-shell";
+import { PageIntro, PolicyLinks, SupportCallout, SupportLinks, SupportSection } from "@/components/supporting-ui";
+import { SITE } from "@/lib/config";
+import { absoluteUrl } from "@/lib/paths";
+
+export const metadata: Metadata = { title: "Billing, refunds and disputes", description: "How to cancel future advertising renewals or ask about an ORINDLE payment, refund or dispute.", alternates: { canonical: absoluteUrl("/refunds") } };
+
+export default function Refunds() {
+  return <PublicShell><article className="inner-page support-page policy-page"><Breadcrumbs items={[{label:"Refunds"}]}/><PageIntro eyebrow="CLEAR AND SIMPLE" title="Billing, refunds and disputes" description="Cancelling a subscription and requesting a refund are different things. Here is how each works."/><PolicyLinks/>
+    <div className="policy-content"><SupportSection title="Free listings and paid advertising"><p>Submitting a product to ORINDLE is free. Sidebar and Spotlight are optional recurring monthly advertising campaigns. Live checkout is intended to use Dodo Payments after merchant approval and configuration; this frontend does not collect payments.</p></SupportSection><SupportSection title="Cancel future renewals"><p>When billing is connected, advertisers can manage cancellation through their account or contact us for help. Cancel future renewals according to the subscription terms and before the next billing date. Cancellation stops future renewals when confirmed; it does not itself refund a prior charge.</p></SupportSection><SupportSection title="Ask about a refund"><p>There is no automatic, unconditional or prorated refund promise in this policy. Contact <a href={`mailto:${SITE.email}`}>{SITE.email}</a> with the payment reference and a description of the issue. Include only information needed to identify the transaction; never send card or bank details. ORINDLE and the payment provider will review the circumstances and applicable mandatory rights. Any decision is communicated separately.</p></SupportSection><SupportSection title="Disputes and payment questions"><p>If a charge appears incorrect, contact us before opening a dispute when it is safe to do so. Keep your payment reference and receipt; do not share passwords or full card numbers. If a refund is approved, its timing can depend on the payment provider and your bank. We cannot guarantee a processing date.</p></SupportSection><SupportCallout title="No performance guarantees." icon="shield"><p>Advertising does not guarantee traffic, clicks, leads, conversions, rankings or backlinks. Scheduled displays are separate from actual viewable impressions. For wider terms, see <Link href="/terms">Terms of use<ArrowRight size={14} aria-hidden="true"/></Link>.</p></SupportCallout></div><SupportLinks title="Need help with a payment?" description="Reach out with your payment reference; do not send payment card details." primary={{href:"/contact",label:"Contact us"}} secondary={{href:"/pricing",label:"View pricing"}}/>
+  </article></PublicShell>;
+}

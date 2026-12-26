@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from "next";
+import { NavigationProgress } from "@/components/navigation-progress";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/manrope";
 import "./globals.css";
 import "./advertising.css";
 import "./auth.css";
+import "./supporting.css";
 import { SITE } from "@/lib/config";
 import { withBasePath } from "@/lib/paths";
 
@@ -20,5 +22,5 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#FFF8DD" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body>{children}</body></html>;
+  return <html lang="en"><body><NavigationProgress/>{children}</body></html>;
 }

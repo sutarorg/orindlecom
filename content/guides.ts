@@ -6,6 +6,8 @@ export interface Guide {
   description: string;
   icon: "Rocket" | "PenLine" | "MessageCircle" | "Tags" | "GitBranch" | "ChartColumn";
   minutes: number;
+  publishedAt?: string;
+  updatedAt?: string;
   sections: { heading: string; paragraphs: string[] }[];
 }
 
@@ -16,6 +18,19 @@ const artworkAlts: Record<string, string> = {
   "choose-your-category": "Three illustrated folders and a compass helping choose a category",
   "useful-product-changelog": "A checklist clipboard, yellow pencil and update arrows",
   "measure-your-launch": "An illustrated dashboard with rising bars and a magnifying glass",
+};
+
+export function getGuideSectionId(heading: string) {
+  return heading.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
+export const guideCategories: Record<string, string[]> = {
+  "first-product-launch": ["productivity", "developer-tools"],
+  "write-a-clear-tagline": ["ai-writing", "content-creation"],
+  "ask-for-useful-feedback": ["productivity", "communication"],
+  "choose-your-category": ["ai-productivity", "no-code"],
+  "useful-product-changelog": ["developer-tools", "open-source"],
+  "measure-your-launch": ["ai-data", "ai-marketing"],
 };
 
 export function getGuideArtwork(slug: string) {

@@ -11,6 +11,8 @@ import { publicService } from "@/lib/services";
 import type { PricingType, SortOrder } from "@/lib/types";
 import { absoluteUrl } from "@/lib/paths";
 
+export const dynamicParams = false;
+
 export function generateStaticParams() { return categories.map((category) => ({ slug: category.slug })); }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {

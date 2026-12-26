@@ -19,6 +19,7 @@ import { dashboardCurrency, dashboardDate } from "@/lib/dashboard";
 import type { DashboardBooking } from "@/lib/dashboard";
 import { dashboardService } from "@/lib/dashboard-service";
 import { useDashboardFeedback } from "@/components/dashboard-feedback";
+import { formatAdvertisingPrice } from "@/lib/pricing";
 
 export function DashboardBookings({
   bookings,
@@ -53,7 +54,7 @@ export function DashboardBookings({
         >
           <div className="dashboard-plan">
             <span>
-              <strong>$99</strong>
+              <strong>{formatAdvertisingPrice("sidebar")}</strong>
               <small>USD / month per campaign</small>
             </span>
             <Link href="/book/sidebar" className="text-link">
@@ -68,7 +69,7 @@ export function DashboardBookings({
         >
           <div className="dashboard-plan">
             <span>
-              <strong>$299</strong>
+              <strong>{formatAdvertisingPrice("spotlight")}</strong>
               <small>USD / month per campaign</small>
             </span>
             <Link href="/book/spotlight" className="text-link">
