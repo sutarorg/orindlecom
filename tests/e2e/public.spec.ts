@@ -5,6 +5,7 @@ import { guides } from "../../apps/web/content/guides";
 test("homepage preserves the reference shell and honest empty state", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Launch your SaaS.");
+  await expect(page.locator(".launch-countdown time")).toHaveText(/\d+d \d+h \d+m \d+s/);
   await expect(page.getByRole("heading", { name: "Hey, I'm Tejas 👋" })).toBeVisible();
   await expect(page.locator(".brand-mark svg.lucide-rocket")).toHaveCount(2);
   await expect(page.locator(".hero-background img")).toHaveCount(2);
@@ -37,11 +38,14 @@ test("search, submission validation and newsletter give honest feedback", async 
 });
 
 test("all public routes render and Spotlight stays homepage-only", async ({ page }) => {
+  test.setTimeout(60_000);
   for (const route of ["/launches", "/categories", "/categories/ai-coding", "/founders", "/founders/tejas", "/guides", "/guides/first-product-launch", "/advertise", "/pricing", "/contact", "/privacy", "/terms", "/cookies"]) {
     const response = await page.goto(route);
     expect(response?.status()).toBe(200);
     await expect(page.locator("[data-placement='spotlight']")).toHaveCount(0);
   }
+  await page.goto("/submit");
+  await expect(page).toHaveURL(/\/#submit$/);
   await page.goto("/leaderboards");
   await expect(page).toHaveURL(/\/launches$/);
   const missing = await page.goto("/launches/not-a-published-product");

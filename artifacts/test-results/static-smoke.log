@@ -1,0 +1,7 @@
+{
+  "checks": 24,
+  "targets": [
+    "production",
+    "pages"
+  ]
+}

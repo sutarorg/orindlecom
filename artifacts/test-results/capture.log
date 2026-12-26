@@ -1,0 +1,13 @@
+
+> orindle@0.1.0 qa:capture
+> node --import tsx scripts/capture-qa.mjs
+
+{
+  "screenshots": 576,
+  "routes": 570,
+  "accessibility": 190,
+  "violations": 0,
+  "overflow": 0,
+  "unexpectedStatus": 0,
+  "pageErrors": 0
+}

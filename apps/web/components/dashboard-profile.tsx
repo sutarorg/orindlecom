@@ -218,7 +218,7 @@ export function DashboardProfileEditor({
               <DashboardField
                 label="Avatar"
                 optional
-                hint="PNG, JPG, WebP or GIF; up to 5 MB. Preview only."
+                hint={available ? "PNG, JPG, WebP or GIF; up to 5 MB." : "PNG, JPG, WebP or GIF; up to 5 MB. Preview only."}
               >
                 <input
                   type="file"
@@ -229,7 +229,7 @@ export function DashboardProfileEditor({
               <DashboardField
                 label="Cover image"
                 optional
-                hint="Optional. Preview only until storage is connected."
+                hint={available ? "Optional. PNG, JPG, WebP or GIF; up to 5 MB." : "Optional. Preview only until storage is connected."}
               >
                 <input
                   type="file"

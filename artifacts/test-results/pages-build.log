@@ -1,0 +1,97 @@
+
+> orindle@0.1.0 build
+> next build apps/web
+
+▲ Next.js 16.5.3 (Turbopack)
+✓ Running next.config.ts took 181ms
+- Experiments (use with caution):
+  ⨯ agentUpgrade
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 18.9s
+  Running TypeScript ...
+✓ Finished writing to filesystem cache in 14.8min
+  Finished TypeScript in 14.9min ...
+  Collecting page data using 1 worker ...
+  Generating static pages using 1 worker (0/93) ...
+  Generating static pages using 1 worker (23/93)
+  Generating static pages using 1 worker (46/93)
+  Generating static pages using 1 worker (69/93)
+✓ Generating static pages using 1 worker (93/93) in 3.1s
+  Finalizing page optimization ...
+
+Route (app)                            Revalidate  Expire
+┌ ○ /
+├ ○ /_not-found
+├   /[legal]
+│ ├ ● /privacy
+│ ├ ● /terms
+│ └ ● /cookies
+├ ○ /about
+├ ○ /admin
+├ ○ /admin/advertisements
+├ ○ /admin/audit-logs
+├ ○ /admin/bookings
+├ ○ /admin/campaigns
+├ ○ /admin/crawls
+├ ○ /admin/orders
+├ ○ /admin/products
+├ ○ /admin/reports
+├ ○ /admin/seo
+├ ○ /admin/settings
+├ ○ /admin/subscriptions
+├ ○ /admin/users
+├ ○ /advertise
+├ ○ /advertise/sidebar
+├ ○ /advertise/spotlight
+├ ○ /book/cancel
+├ ○ /book/sidebar
+├ ○ /book/spotlight
+├ ○ /book/success
+├ ○ /categories
+├   /categories/[slug]
+│ ├ ● /categories/ai-productivity
+│ ├ ● /categories/ai-writing
+│ ├ ● /categories/ai-coding
+│ └ ● [+27 more paths]
+├ ○ /contact
+├ ○ /dashboard
+├ ○ /dashboard/advertisements
+├ ○ /dashboard/analytics
+├ ○ /dashboard/bookings
+├ ○ /dashboard/notifications
+├ ○ /dashboard/products
+├   /dashboard/products/[id]
+│ └ ● /dashboard/products/new
+├ ○ /dashboard/profile
+├ ○ /dashboard/saved
+├ ○ /dashboard/settings
+├ ○ /faq
+├ ○ /forgot-password
+├ ○ /founders
+├   /founders/[username]
+│ └ ● /founders/tejas
+├ ○ /guides
+├   /guides/[slug]
+│ ├ ● /guides/first-product-launch
+│ ├ ● /guides/write-a-clear-tagline
+│ ├ ● /guides/ask-for-useful-feedback
+│ └ ● [+3 more paths]
+├ ○ /launches
+├   /launches/[slug]
+│ └ ● /launches/__not-found__
+├ ○ /leaderboards
+├ ○ /login
+├ ○ /newsletter/unsubscribe
+├ ○ /pricing
+├ ○ /refunds
+├ ○ /reset-password
+├ ○ /robots.txt
+├ ○ /signup
+├ ○ /sitemap.xml                               1m      1y
+├ ○ /submit
+└ ○ /verify-email
+
+
+○  (Static)  prerendered as static content
+●  (SSG)     prerendered as static HTML (uses generateStaticParams)

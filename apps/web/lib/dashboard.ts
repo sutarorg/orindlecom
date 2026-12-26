@@ -168,6 +168,7 @@ export type DashboardProfile = {
   showLocation: boolean;
   showWebsite: boolean;
   showSocials: boolean;
+  publicProfile?: boolean;
 };
 export type DashboardPreferences = {
   weekly: boolean;
@@ -352,6 +353,7 @@ export const dashboardProfileSchema = z.object({
   showLocation: z.boolean(),
   showWebsite: z.boolean(),
   showSocials: z.boolean(),
+  publicProfile: z.boolean().optional(),
 });
 
 export const dashboardChangelogSchema = z.object({

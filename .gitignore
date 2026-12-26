@@ -8,5 +8,7 @@ out/
 *.tsbuildinfo
 playwright-report/
 test-results/
-artifacts/
+artifacts/*
+!artifacts/visual/
+!artifacts/test-results/
 .DS_Store
