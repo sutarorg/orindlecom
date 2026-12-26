@@ -2,7 +2,7 @@ import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { extname, join } from "node:path";
 
-const root = process.env.PAGES_ROOT ?? "out";
+const root = process.env.PAGES_ROOT ?? "apps/web/out";
 const prefix = process.env.PAGES_PREFIX ?? "/orindlecom";
 const port = Number(process.env.PORT ?? 4173);
 const types = { ".html":"text/html; charset=utf-8", ".css":"text/css", ".js":"text/javascript", ".json":"application/json", ".xml":"application/xml", ".txt":"text/plain", ".svg":"image/svg+xml", ".png":"image/png", ".webp":"image/webp", ".woff2":"font/woff2" };

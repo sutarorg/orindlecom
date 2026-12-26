@@ -13,13 +13,13 @@ import {
   emptyDashboardPreferences,
   emptyDashboardProduct,
   emptyDashboardProfile,
-} from "../lib/dashboard";
+} from "../apps/web/lib/dashboard";
 import {
   dashboardOptimistic,
   dashboardPreferenceValue,
   dashboardProfileValue,
   dashboardService,
-} from "../lib/dashboard-service";
+} from "../apps/web/lib/dashboard-service";
 
 const validProduct = {
   ...emptyDashboardProduct,

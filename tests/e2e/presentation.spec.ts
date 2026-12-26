@@ -1,12 +1,13 @@
 import { expect, test } from "@playwright/test";
-import { categories } from "../../lib/config";
-import { guides } from "../../content/guides";
+import { categories } from "../../apps/web/lib/config";
+import { guides } from "../../apps/web/content/guides";
 
 test("guide artwork stays 16:9 above readable titles, descriptions and metadata", async ({ page }) => {
   for (const [route, width] of [["/guides", 320], ["/guides", 390], ["/guides", 768], ["/guides", 1440], ["/", 390]] as const) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(route);
     await expect(page.locator(".guide-row")).toHaveCount(guides.length);
+    await page.waitForLoadState("networkidle");
     await page.locator("[data-guide-image]").evaluateAll((images) => images.forEach((image) => { (image as HTMLImageElement).loading = "eager"; }));
     await expect.poll(() => page.locator("[data-guide-image]").evaluateAll((images) => images.every((image) => { const item = image as HTMLImageElement; return item.complete && item.naturalWidth > 0 && Math.abs(item.naturalWidth / item.naturalHeight - 16 / 9) < .01; }))).toBe(true);
     for (const guide of guides) {

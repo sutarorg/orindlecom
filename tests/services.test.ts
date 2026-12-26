@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { publicService } from "../lib/services";
-import { normalizeWebsite } from "../lib/utils";
-import { getLaunchWeek, getWeekLabel } from "../lib/weeks";
+import { publicService } from "../apps/web/lib/services";
+import { normalizeWebsite } from "../apps/web/lib/utils";
+import { getLaunchWeek, getWeekLabel } from "../apps/web/lib/weeks";
 
 test("empty frontend services never fabricate products or analytics", async () => {
   assert.deepEqual(await publicService.listProducts(), { products: [], total: 0, page: 1, pageSize: 20, hasMore: false });

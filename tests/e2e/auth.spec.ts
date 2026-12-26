@@ -130,8 +130,9 @@ test("all auth routes are ad-free, noindex and fit 320–430px without overflow"
       await expect(page.locator("footer")).toHaveCount(1);
     }
   }
-  const callback = await request.get("/auth/callback");
-  expect(callback.status()).toBe(404);
+  const callback = await request.get("/auth/callback", { maxRedirects: 0 });
+  expect(callback.status()).toBe(307);
+  expect(callback.headers().location).toMatch(/\/(login|verify-email)\?error=/);
   const sitemap = await request.get("/sitemap.xml");
   const sitemapText = await sitemap.text();
   for (const route of routes) expect(sitemapText).not.toContain(`https://orindle.com${route}`);
