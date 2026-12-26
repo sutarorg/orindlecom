@@ -11,7 +11,7 @@ test("guide artwork stays 16:9 above readable titles, descriptions and metadata"
     await page.locator("[data-guide-image]").evaluateAll((images) => images.forEach((image) => { (image as HTMLImageElement).loading = "eager"; }));
     await expect.poll(() => page.locator("[data-guide-image]").evaluateAll((images) => images.every((image) => { const item = image as HTMLImageElement; return item.complete && item.naturalWidth > 0 && Math.abs(item.naturalWidth / item.naturalHeight - 16 / 9) < .01; }))).toBe(true);
     for (const guide of guides) {
-      const card = page.getByRole("link", { name: guide.title, exact: true });
+      const card = page.locator(".guide-row").filter({ hasText: guide.title });
       await expect(card).toHaveAttribute("href", `/guides/${guide.slug}`);
       await expect(card.locator(".guide-description")).toHaveText(guide.description);
       await expect(card.locator(".guide-description")).toBeVisible();

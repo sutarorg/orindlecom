@@ -270,7 +270,6 @@ export function DashboardChrome({
               <button
                 type="button"
                 className="dashboard-account-trigger"
-                aria-label="Account menu"
                 aria-expanded={account}
                 aria-controls="dashboard-account-menu"
                 onClick={() => setAccount(!account)}
@@ -297,6 +296,7 @@ export function DashboardChrome({
                   <small>{user ? "Founder account" : "Not signed in"}</small>
                 </span>
                 <ChevronDown size={15} aria-hidden="true" />
+                <span className="sr-only">Account menu</span>
               </button>
               {account && (
                 <div

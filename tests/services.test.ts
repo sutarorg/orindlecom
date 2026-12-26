@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { publicService } from "../apps/web/lib/services";
+import { getNextLaunchBoundary } from "../apps/web/lib/weeks";
 import { normalizeWebsite } from "../apps/web/lib/utils";
 import { getLaunchWeek, getWeekLabel } from "../apps/web/lib/weeks";
 
@@ -11,6 +12,7 @@ test("empty frontend services never fabricate products or analytics", async () =
   assert.equal(await publicService.getProduct("not-a-product"), null);
   assert.deepEqual(await publicService.listComments("not-a-product"), []);
   assert.equal((await publicService.getCategoryCounts())["ai-coding"], 0);
+  assert.equal((await publicService.getLaunchCycle()).boundary, getNextLaunchBoundary());
 });
 
 test("mutations are explicit unavailable states, never fake success", async () => {

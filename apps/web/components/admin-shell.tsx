@@ -407,7 +407,6 @@ export function AdminShell({
               <button
                 type="button"
                 className="admin-account"
-                aria-label="Account menu"
                 aria-expanded={panel === "account"}
                 aria-controls="admin-account-menu"
                 onClick={() => setPanel(panel === "account" ? null : "account")}
@@ -432,6 +431,7 @@ export function AdminShell({
                   <small>{user ? "Administrator" : "Not signed in"}</small>
                 </span>
                 <ChevronDown size={15} aria-hidden="true" />
+                <span className="sr-only">Account menu</span>
               </button>
               {panel === "account" && (
                 <div

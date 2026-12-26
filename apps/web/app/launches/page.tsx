@@ -9,6 +9,7 @@ import { WeekSelector } from "@/components/week-selector";
 import { EmptyState } from "@/components/empty-state";
 import { publicService } from "@/lib/server/public";
 import { getLaunchWeek, getRecentWeeks } from "@/lib/weeks";
+import { productPageNumber } from "@/lib/product-query";
 import type { PricingType, SortOrder } from "@/lib/types";
 import { absoluteUrl } from "@/lib/paths";
 
@@ -17,7 +18,7 @@ export const metadata: Metadata = { title: "Weekly launches", description: "Disc
 export default async function Launches({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const params: Record<string, string | string[] | undefined> = process.env.GITHUB_PAGES === "true" ? {} : await searchParams;
   const value = (key: string) => typeof params[key] === "string" ? params[key] as string : undefined;
-  const query = { search: value("q") ?? value("search"), category: value("category"), sort: (value("sort") ?? "popular") as SortOrder, week: value("week"), pricing: value("pricing") as PricingType | undefined, page: Number(value("page") ?? 1) };
+  const query = { search: value("q") ?? value("search"), category: value("category"), sort: (value("sort") ?? "popular") as SortOrder, week: value("week"), pricing: value("pricing") as PricingType | undefined, page: productPageNumber(Number(value("page") ?? 1)) };
   const data = await publicService.listProducts(query);
   const weeks = getRecentWeeks();
   const selected = weeks.find((week) => week.id === query.week) ?? getLaunchWeek();

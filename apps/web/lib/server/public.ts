@@ -1,6 +1,7 @@
 import { cache } from "react";
 import { categories, founder } from "@/lib/config";
-import { getLaunchWeek } from "@/lib/weeks";
+import { getLaunchWeek, getNextLaunchBoundary } from "@/lib/weeks";
+import { productPageNumber, productWeekBounds } from "@/lib/product-query";
 import type { Campaign, Comment, Founder, Product, ProductPage, ProductQuery } from "@/lib/types";
 import { database, databaseConfigured, str, num, bool, rows, record, checked, currentUser } from "@/lib/server/db";
 
@@ -17,18 +18,19 @@ export async function mapProduct(p:Record<string,unknown>,viewer?:string):Promis
   return {id,slug:str(p.slug),name:str(p.name),tagline:str(p.tagline),description:str(p.description),website:str(p.website_url),logoUrl:mediaUrl(logo?.id),status:str(p.status) as Product["status"],indexEligible:bool(p.seo_indexable),metaTitle:str(p.meta_title)||undefined,metaDescription:str(p.meta_description)||undefined,startingPrice:typeof p.starting_price==="number"?p.starting_price:null,pricingCurrency:str(p.pricing_currency)||null,publishedAt:str(p.published_at),launchWeek:getLaunchWeek(p.published_at ? new Date(str(p.published_at)) : undefined).id,categories:[str(p.category_id)],tags:rows(tags.data).map(t=>str(record(t.product_tags).name)),pricing:str(p.pricing_type) as Product["pricing"],pricingDetails:str(p.pricing_url)||undefined,platforms:Array.isArray(p.platforms)?p.platforms.map(String):[],features:rows(features.data).map(f=>str(f.name)),screenshots:assets.filter(a=>a.media_type==="screenshot").map(a=>({url:`/api/media/${str(a.id)}`,alt:str(a.alt_text),source:a.provenance==="verified-capture"?"verified-capture":"founder"})),socialLinks:links,founder:profile.id?profileToFounder(profile):{...founder,username:"",name:"Maker",products:0,avatarUrl:undefined,bio:""},upvotes:num(votes.count),hasVoted:!!voted,bookmarked:!!bookmarks.data,changelog:rows(updates.data).map(u=>({id:str(u.id),title:str(u.title),body:str(u.body),date:str(u.published_at)}))};
 }
 export const listProducts=async (query:ProductQuery={}):Promise<ProductPage>=>{
-  const page=Math.max(1,Math.min(1000,query.page ?? 1)),pageSize=20;
+  const page=productPageNumber(query.page),pageSize=20;
   if(!databaseConfigured()) return {products:[],total:0,page,pageSize,hasMore:false};
-  const db=database(); let request=db.from("products").select("*",{count:"exact"}).eq("status","published");
-  if(query.category) request=request.eq("category_id",query.category);
-  if(query.pricing) request=request.eq("pricing_type",query.pricing);
-  if(query.search) { const term=query.search.replace(/[%,]/g," ").trim().slice(0,100); if(term) request=request.or(`name.ilike.%${term}%,tagline.ilike.%${term}%,description.ilike.%${term}%`); }
-  if(query.week && /^\d{4}-(?:W)?\d{2}$/.test(query.week)) { const [year,week]=query.week.replace("W","").split("-").map(Number); const date=new Date(Date.UTC(year,0,4)); date.setUTCDate(date.getUTCDate()-(date.getUTCDay()+6)%7+(week-1)*7); const end=new Date(date); end.setUTCDate(end.getUTCDate()+7); request=request.gte("published_at",date.toISOString()).lt("published_at",end.toISOString()); }
-  const result=await request.order("published_at",{ascending:false}).range((page-1)*pageSize,page*pageSize-1);
+  const db=database(); const week=query.week?productWeekBounds(query.week):null;
+  const search=query.search?.replace(/[%,]/g," ").trim().slice(0,100) || null;
+  const ranking=await db.rpc("public_product_ranking",{p_category:query.category??null,p_pricing:query.pricing??null,p_search:search,p_start:week?.start??null,p_end:week?.end??null,p_sort:query.sort??"popular",p_page:page,p_size:pageSize});
+  if(ranking.error) return {products:[],total:0,page,pageSize,hasMore:false};
+  const ranked=rows(ranking.data),ids=ranked.map(row=>str(row.id)).filter(Boolean),total=num(ranked[0]?.total);
+  if(!ids.length) return {products:[],total,page,pageSize,hasMore:page*pageSize<total};
+  const result=await db.from("products").select("*").in("id",ids);
   if(result.error) return {products:[],total:0,page,pageSize,hasMore:false};
-  const viewer=(await currentUser())?.id; const products=await Promise.all(rows(result.data).map(p=>mapProduct(p,viewer)));
-  if(query.sort==="popular" || query.sort==="trending") { products.sort((a,b)=>b.upvotes-a.upvotes || b.publishedAt.localeCompare(a.publishedAt)); }
-  return {products,total:num(result.count),page,pageSize,hasMore:page*pageSize<num(result.count)};
+  const byId=new Map(rows(result.data).map(row=>[str(row.id),row])); const viewer=(await currentUser())?.id;
+  const products=await Promise.all(ids.map(id=>byId.get(id)).filter((row):row is Record<string,unknown>=>!!row).map(row=>mapProduct(row,viewer)));
+  return {products,total,page,pageSize,hasMore:page*pageSize<total};
 };
 export const getProduct=cache(async(slug:string):Promise<Product|null>=>{ if(!databaseConfigured()) return null; const db=database(); const result=await db.from("products").select("*").eq("slug",slug).eq("status","published").maybeSingle(); if(result.error || !result.data) return null; return mapProduct(record(result.data),(await currentUser())?.id); });
 export async function getSlugRedirect(slug:string):Promise<string|null> { if(!databaseConfigured()) return null; const {data}=await database().from("product_slug_history").select("products(slug,status)").eq("slug",slug).maybeSingle(); const product=record(record(data).products); return product.status==="published" ? str(product.slug) : null; }
@@ -38,5 +40,5 @@ export const getFounder=cache(async(username:string):Promise<Founder|null>=>{ if
 export async function getAnalytics(){ if(!databaseConfigured()) return {visitors:0,pageViews:0,visitsSent:0}; const since=new Date(Date.now()-30*86400000).toISOString(); const result=await database().rpc("analytics_summary",{p_since:since}); if(result.error) return {visitors:0,pageViews:0,visitsSent:0}; const summary=record(result.data?.[0]); return {visitors:num(summary.visitors),pageViews:num(summary.page_views),visitsSent:num(summary.visits_sent)}; }
 export async function getCategoryCounts(){ const counts=Object.fromEntries(categories.map(c=>[c.slug,0])); if(!databaseConfigured()) return counts; const {data}=await database().from("products").select("category_id").eq("status","published"); for(const row of rows(data)) { const id=str(row.category_id); if(id in counts) counts[id]++; } return counts; }
 export async function getCampaigns(type:"sidebar"|"spotlight"):Promise<Campaign[]> { if(!databaseConfigured()) return []; const {data}=await database().from("ad_campaigns").select("*").eq("placement_type",type).eq("status","active").eq("entitled",true).or(`effective_until.is.null,effective_until.gt.${new Date().toISOString()}`).order("id"); return rows(data).filter(r=>!r.effective_from || new Date(str(r.effective_from)).getTime()<=Date.now()).map(r=>({id:str(r.id),type,status:"active",name:str(r.brand_name),pitch:str(r.description),headline:str(r.headline),description:str(r.description),url:str(r.destination_url),logoUrl:r.logo_path?`/api/media/campaign/${str(r.id)}`:undefined,startsAt:str(r.effective_from),endsAt:str(r.effective_until)})); }
-export async function getLaunchCycle(){ return {boundary:null}; }
+export async function getLaunchCycle(){ const now=Date.now(); return {boundary:getNextLaunchBoundary(new Date(now)),now}; }
 export const publicService={listProducts,getProduct,listComments,listFounders,getFounder,getAnalytics,getCategoryCounts,getCampaigns,getLaunchCycle};

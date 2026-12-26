@@ -27,7 +27,7 @@ export const productSchema = z.object({
   changelogTitle: z.string().max(120).optional().default(""), changelogBody: z.string().max(5000).optional().default(""),
   mediaIds: z.array(idSchema).max(9).optional(),
 });
-export const profileSchema = z.object({ name: z.string().trim().min(2).max(80), username: usernameSchema, bio: z.string().max(500).default(""), location: z.string().max(100).default(""), website: z.union([safeHttpSchema,z.literal("")]).optional().default(""), avatarUrl: z.string().max(2048).optional().default(""), coverUrl: z.string().max(2048).optional().default(""), x: optionalSocialSchema, linkedin: optionalSocialSchema, github: optionalSocialSchema, publicProfile: z.boolean().optional().default(true) });
+export const profileSchema = z.object({ name: z.string().trim().min(2).max(80), username: usernameSchema, bio: z.string().max(500).default(""), location: z.string().max(100).default(""), website: z.union([safeHttpSchema,z.literal("")]).optional().default(""), avatarUrl: z.string().max(2048).optional(), coverUrl: z.string().max(2048).optional(), x: optionalSocialSchema, linkedin: optionalSocialSchema, github: optionalSocialSchema, publicProfile: z.boolean().optional() });
 export const contactSchema = z.object({ name: z.string().trim().min(2).max(100), email: emailSchema, subject: z.string().trim().min(2).max(140), message: z.string().trim().min(10).max(5000), website: z.string().max(200).optional().default("") });
 export const newsletterSchema = z.object({ email: emailSchema, consent: z.literal(true) });
 export const commentSchema = z.object({ content: z.string().trim().min(1).max(5000), parentId: idSchema.optional().nullable() });

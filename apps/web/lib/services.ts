@@ -1,4 +1,5 @@
 import { categories, founder } from "@/lib/config";
+import { getNextLaunchBoundary } from "@/lib/weeks";
 import type { Comment, PublicDataService, ServiceResult } from "@/lib/types";
 import { api, legacy } from "@/lib/api-client";
 const available=!!(process.env.NEXT_PUBLIC_SUPABASE_URL && (process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY));
@@ -12,7 +13,7 @@ export const publicService:PublicDataService={
   async getAnalytics() { if(!available)return {visitors:0,pageViews:0,visitsSent:0};const r=await api<Awaited<ReturnType<PublicDataService["getAnalytics"]>>>("/analytics");return r.ok?r.data:{visitors:0,pageViews:0,visitsSent:0}; },
   async getCategoryCounts() { if(!available)return Object.fromEntries(categories.map(c=>[c.slug,0]));const r=await api<Record<string,number>>("/categories");return r.ok?r.data:Object.fromEntries(categories.map(c=>[c.slug,0])); },
   async getCampaigns(type) { if(!available)return [];const r=await api<{campaigns:Awaited<ReturnType<PublicDataService["getCampaigns"]>>}>(`/ads/rotation?type=${type}`);return r.ok?r.data.campaigns:[]; },
-  async getLaunchCycle() { if(!available)return {boundary:null};const r=await api<{boundary:string|null}>("/launch-cycle");return r.ok?r.data:{boundary:null}; },
+  async getLaunchCycle() { if(!available)return {boundary:getNextLaunchBoundary()};const r=await api<{boundary:string|null}>("/launch-cycle");return r.ok?r.data:{boundary:getNextLaunchBoundary()}; },
   async subscribeNewsletter(email,consent) { if(!available)return unavailable("Newsletter delivery isn't connected yet. Your email has not been sent or saved. You can contact Tejas to request the newsletter.");return legacy(await api<undefined>("/newsletter",{body:{email,consent}})); },
   async submitProduct(url) { if(!available)return unavailable(`Publishing isn't connected yet. Your website (${url}) has not been submitted. You can email Tejas to arrange your launch.`);const r=await api<{id:string;status:string;url:string}>("/ai",{body:{url}});if(!r.ok)return legacy(r);return {ok:true,data:{url:r.data.url,jobId:r.data.id}}; },
   async vote(id) { if(!available)return unavailable("Voting is not connected yet. No vote has been recorded.");return legacy(await api<{upvotes:number;hasVoted:boolean}>(`/products/${id}/vote`,{body:{}})); },

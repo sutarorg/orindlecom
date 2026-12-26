@@ -21,6 +21,20 @@ export function getLaunchWeek(date = new Date()): LaunchWeek {
   };
 }
 
+export function getNextLaunchBoundary(date = new Date()): string {
+  return new Date(new Date(getLaunchWeek(date).end).getTime() + DAY).toISOString();
+}
+
+export function launchCountdown(boundary: string, now = new Date()): string {
+  const remaining = Math.max(0, Math.ceil((new Date(boundary).getTime() - now.getTime()) / 1000));
+  if (!Number.isFinite(remaining)) return "";
+  const days = Math.floor(remaining / 86400);
+  const hours = Math.floor((remaining % 86400) / 3600);
+  const minutes = Math.floor((remaining % 3600) / 60);
+  const seconds = remaining % 60;
+  return `${days}d ${hours}h ${minutes}m ${seconds}s`;
+}
+
 export function getRecentWeeks(count = 8): LaunchWeek[] {
   const current = getLaunchWeek();
   return Array.from({ length: count }, (_, index) => getLaunchWeek(new Date(new Date(current.start).getTime() - index * 7 * DAY)));

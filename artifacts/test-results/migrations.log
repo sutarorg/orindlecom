@@ -1,0 +1,14 @@
+
+> orindle@0.1.0 db:test
+> node scripts/test-migrations.mjs
+
+Applied 202612250001_core.sql
+Applied 202612250002_advertising_billing.sql
+Applied 202612250003_security_queues.sql
+Applied 202612250004_hardening.sql
+Applied 202612250005_product_transactions.sql
+Applied 202612250006_email_queue.sql
+Applied 202612250007_settings_analytics.sql
+Applied 202612250008_inventory_identity.sql
+Applied 202612250009_public_product_ranking.sql
+Embedded PostgreSQL: migrations, product/media transaction, RLS, inventory, webhook idempotency, analytics, settings, queues and global product ranking passed (Supabase-specific services stubbed).

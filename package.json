@@ -15,6 +15,7 @@
     "lint": "eslint .",
     "test": "tsx --test tests/*.test.ts",
     "test:e2e": "playwright test",
+    "qa:capture": "node --import tsx scripts/capture-qa.mjs",
     "worker": "npm run start --workspace=@orindle/crawler-worker",
     "db:test": "node scripts/test-migrations.mjs",
     "db:test:supabase": "supabase test db"
@@ -40,7 +41,8 @@
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.6.4",
-    "@playwright/test": "1.51.1",
+    "@playwright/test": "1.55.1",
+    "axe-core": "4.14.1",
     "@tailwindcss/postcss": "4.3.5",
     "@types/node": "22.15.30",
     "@types/react": "19.3.4",

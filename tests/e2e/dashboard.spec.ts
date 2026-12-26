@@ -58,6 +58,8 @@ test("overview shows useful launch actions without fake activity or active subsc
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
     "Make room for what’s next",
   );
+  await expect(page.getByText("Your numbers will appear here when account data is connected.")).toBeVisible();
+  await expect(page.locator(".dashboard-metric strong").first()).toHaveText("—");
   await expect(
     page.getByText("Active subscriptions", { exact: true }),
   ).toHaveCount(0);

@@ -1,4 +1,4 @@
-FROM mcr.microsoft.com/playwright:v1.51.1-noble
+FROM mcr.microsoft.com/playwright:v1.55.1-noble
 WORKDIR /app
 COPY package.json package-lock.json ./
 COPY apps/crawler-worker/package.json ./apps/crawler-worker/package.json
