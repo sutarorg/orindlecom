@@ -63,12 +63,13 @@ test("responsive layout has no overflow from 320px to 2560px", async ({ page }) 
       const heading = rect("h1");
       const form = rect(".submission-form");
       const background = getComputedStyle(element.querySelector(".hero-background")!);
-      return { hero: { x: hero.x, y: hero.y, width: hero.width, right: hero.right }, left: { x: left.x, y: left.y, right: left.right, bottom: left.bottom, width: left.width, height: left.height, display: getComputedStyle(element.querySelector(".hero-decoration-left")!).display, opacity: Number(getComputedStyle(element.querySelector(".hero-decoration-left")!).opacity) }, right: { x: right.x, y: right.y, right: right.right, bottom: right.bottom, width: right.width, height: right.height, display: getComputedStyle(element.querySelector(".hero-decoration-right")!).display, opacity: Number(getComputedStyle(element.querySelector(".hero-decoration-right")!).opacity) }, heading: { y: heading.y, z: getComputedStyle(element.querySelector("h1")!).zIndex }, form: { bottom: form.bottom, z: getComputedStyle(element.querySelector(".submission-wrap")!).zIndex }, background: { z: background.zIndex, pointer: background.pointerEvents } };
+      return { hero: { x: hero.x, y: hero.y, width: hero.width, right: hero.right }, left: { x: left.x, y: left.y, right: left.right, bottom: left.bottom, width: left.width, height: left.height, display: getComputedStyle(element.querySelector(".hero-decoration-left")!).display, opacity: Number(getComputedStyle(element.querySelector(".hero-decoration-left")!).opacity), top: getComputedStyle(element.querySelector(".hero-decoration-left")!).top }, right: { x: right.x, y: right.y, right: right.right, bottom: right.bottom, width: right.width, height: right.height, display: getComputedStyle(element.querySelector(".hero-decoration-right")!).display, opacity: Number(getComputedStyle(element.querySelector(".hero-decoration-right")!).opacity) }, heading: { y: heading.y, z: getComputedStyle(element.querySelector("h1")!).zIndex }, form: { bottom: form.bottom, z: getComputedStyle(element.querySelector(".submission-wrap")!).zIndex }, background: { z: background.zIndex, pointer: background.pointerEvents } };
     });
     expect(hero.left.display).not.toBe("none");
     expect(hero.right.display).not.toBe("none");
     expect(hero.left.opacity).toBeGreaterThan(0);
     expect(hero.right.opacity).toBeGreaterThan(0);
+    expect(hero.left.top).toBe(`${width >= 1600 ? 185 : width >= 1400 ? 160 : width >= 1200 ? 140 : width >= 901 ? 150 : width >= 768 ? 110 : 125}px`);
     expect(hero.left.width).toBeGreaterThan(50);
     expect(hero.right.width).toBeGreaterThan(50);
     expect(hero.left.x).toBeGreaterThanOrEqual(hero.hero.x - 13);
@@ -116,12 +117,14 @@ test("all configured categories and guides are crawlable and missing public page
     expect(response?.status(), route).toBe(200);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `https://orindle.com${route}`);
     await expect(page.getByRole("heading", { level: 1 })).toContainText(guide.title);
-    const cover = page.locator("[data-guide-cover]");
-    await expect(cover).toHaveAttribute("data-guide-cover", guide.slug);
-    await expect(cover).toHaveAttribute("width", "1280");
-    await expect(cover).toHaveAttribute("height", "720");
-    await expect(cover).toHaveAttribute("alt", /.+/);
-    await expect.poll(() => cover.evaluate((image) => { const item = image as HTMLImageElement; return item.complete && item.naturalWidth > 0 && Math.abs(item.naturalWidth / item.naturalHeight - 16 / 9) < .01; })).toBe(true);
+    await expect(page.locator(".guide-detail img, .guide-detail [data-guide-cover]")).toHaveCount(0);
+    await expect(page.locator('.guide-body section')).toHaveCount(guide.sections.length);
+    expect(guide.sections.length, guide.slug).toBeGreaterThanOrEqual(6);
+    const wordCount = guide.sections.flatMap((section) => section.paragraphs).join(" ").trim().split(/\s+/).length;
+    expect(wordCount, guide.slug).toBeGreaterThanOrEqual(650);
+    await expect(page.locator('.guide-body p')).toHaveCount(guide.sections.reduce((total, section) => total + section.paragraphs.length, 0));
+    await expect(page.locator('.guide-detail .eyebrow')).toContainText(`${guide.minutes} MIN READ`);
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", new RegExp(`/images/guides/${guide.slug}\\.webp$`));
   }
   for (const route of ["/categories/not-a-category", "/founders/not-a-founder", "/guides/not-a-guide"]) {
     const response = await page.goto(route);

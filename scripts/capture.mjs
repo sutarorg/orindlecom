@@ -18,10 +18,10 @@ for (const [name, width, height, route] of [["guides-desktop", 1440, 1000, "/gui
   const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
   await page.goto(`http://127.0.0.1:3000${route}`, { waitUntil: "networkidle" });
   await page.evaluate(() => document.fonts.ready);
-  await page.evaluate(async () => { const images = [...document.querySelectorAll("[data-guide-image], [data-guide-cover]")]; for (const image of images) if (image instanceof HTMLImageElement) image.loading = "eager"; await Promise.all(images.map((image) => image instanceof HTMLImageElement && image.complete ? Promise.resolve() : new Promise((resolve) => { image.addEventListener("load", resolve, { once: true }); image.addEventListener("error", resolve, { once: true }); }))); window.scrollTo({ top: 0, behavior: "instant" }); });
+  await page.evaluate(async () => { const images = [...document.querySelectorAll("[data-guide-image]")]; for (const image of images) if (image instanceof HTMLImageElement) image.loading = "eager"; await Promise.all(images.map((image) => image instanceof HTMLImageElement && image.complete ? Promise.resolve() : new Promise((resolve) => { image.addEventListener("load", resolve, { once: true }); image.addEventListener("error", resolve, { once: true }); }))); window.scrollTo({ top: 0, behavior: "instant" }); });
   await page.waitForFunction(() => scrollY === 0);
   await page.screenshot({ path: `artifacts/screenshots/${name}.png`, fullPage: true });
-  console.log(name, await page.evaluate(() => ({ width: innerWidth, scrollWidth: document.documentElement.scrollWidth, height: document.documentElement.scrollHeight, guideImages: document.querySelectorAll("[data-guide-image], [data-guide-cover]").length })));
+  console.log(name, await page.evaluate(() => ({ width: innerWidth, scrollWidth: document.documentElement.scrollWidth, height: document.documentElement.scrollHeight, guideImages: document.querySelectorAll("[data-guide-image]").length })));
   await page.close();
 }
 await browser.close();
